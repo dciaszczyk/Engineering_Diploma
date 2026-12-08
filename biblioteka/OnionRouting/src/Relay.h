@@ -1,18 +1,16 @@
 #pragma once
- 
+
 #include <Arduino.h>
 #include <IPAddress.h>
- 
-namespace onion {
- 
+
 enum class NodeKind : uint8_t { Relay, Service, Unknown };
- 
+
 struct Relay {
-    IPAddress ip;
+    IPAddress ip;                // zawsze IPv6
     uint16_t  port = 0;
     uint8_t   pub[32] = {0};
     NodeKind  kind = NodeKind::Unknown;
- 
+
     void print(Print& out = Serial) const {
         out.print(F("IP:   ")); out.println(ip);
         out.print(F("Port: ")); out.println(port);
@@ -30,6 +28,3 @@ struct Relay {
         out.println();
     }
 };
- 
-}  // namespace onion
- 

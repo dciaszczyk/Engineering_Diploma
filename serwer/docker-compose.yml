@@ -7,15 +7,17 @@ services:
     network_mode: host
 
     environment:
+      PORT: 8080
       TTL: 180
       CLEANUP_INTERVAL: 120
 
     healthcheck:
+      # zapytanie 'L' (lista, max 1) na [::1]:8080; zdrowy = status 0
       test:
         - CMD
         - python
         - -c
-        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/')"
+        - "import socket,sys; s=socket.create_connection(('::1',8080),3); s.sendall(bytes([76,255,1])); sys.exit(0 if s.recv(1)==bytes([0]) else 1)"
       interval: 30s
       timeout: 5s
       retries: 3
