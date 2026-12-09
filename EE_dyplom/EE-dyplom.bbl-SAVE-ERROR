@@ -119,6 +119,13 @@
       \field{howpublished}{\href{https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/}{<https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/>}}
       \field{title}{HTTP vs. HTTPS: What are the differences?}
     \endentry
+    \entry{cryptobench}{misc}{}{}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://www.oryx-embedded.com/benchmark/espressif/crypto-esp32-s3.html}{<https://www.oryx-embedded.com/benchmark/espressif/crypto-esp32-s3.html>}}
+      \field{title}{Crypto Benchmark on ESP32-S3 MCU}
+    \endentry
     \entry{vuln_disclosure}{misc}{}{}
       \field{sortinit}{C}
       \field{sortinithash}{4d103a86280481745c9c897c925753c0}

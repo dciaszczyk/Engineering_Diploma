@@ -262,6 +262,18 @@
       \field{howpublished}{\href{https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h}{<https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h>}}
       \field{title}{mbedtls/aes.h}
     \endentry
+    \entry{osi_model}{misc}{}{}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labeltitlesource}{title}
+      \field{title}{OSI Model}
+      \verb{urlraw}
+      \verb https://commons.wikimedia.org/wiki/File:Kapsu%C5%82kowanie_danych_wg_modelu_odniesienia_OSI.svg
+      \endverb
+      \verb{url}
+      \verb https://commons.wikimedia.org/wiki/File:Kapsu%C5%82kowanie_danych_wg_modelu_odniesienia_OSI.svg
+      \endverb
+    \endentry
     \entry{relay_requirement}{misc}{}{}
       \field{sortinit}{R}
       \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}

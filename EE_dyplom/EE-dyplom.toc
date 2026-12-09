@@ -1,5 +1,6 @@
+\babel@toc {polish}{}\relax 
+\babel@toc {polish}{}\relax 
 \thispagestyle {empty}
-\xpg@aux {}{polish}
 \contentsline {chapter}{\numberline {1}Wstęp}{9}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Struktura pracy}{11}{section.1.1}%
 \contentsline {chapter}{\numberline {2}analiza wymagań}{13}{chapter.2}%
@@ -12,19 +13,19 @@
 \contentsline {section}{\numberline {3.1}Prototyp komunikacji z wykorzystaniem HTTP}{17}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Prototyp przesyłania wiadomości z wykorzystaniem przekaźników}{19}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Prototyp przesyłania wiadomości z wykorzystaniem warstwowego szyfrowania}{20}{section.3.3}%
-\contentsline {chapter}{\numberline {4}projekt rozwiązania}{21}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Fromat Pakietu}{21}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Źródło listy przekaźników}{22}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Metoda komunikacji z przekaźnikiem}{22}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Metoda uwierzytelnienia przekaźnika}{23}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Metoda budowania obwodu}{23}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Metoda szyfrowania wiadomości}{23}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Metoda odszyfrowania warstwy}{23}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Metoda otrzymania odpowiedzi}{24}{section.4.8}%
-\contentsline {chapter}{\numberline {5}implementacja}{25}{chapter.5}%
-\contentsline {subsection}{\numberline {5.0.1}Klient (\texttt {OnionClient})}{25}{subsection.5.0.1}%
-\contentsline {subsection}{\numberline {5.0.2}Losowość (\texttt {OnionRandom})}{26}{subsection.5.0.2}%
-\contentsline {subsection}{\numberline {5.0.3}Stałe i struktury protokołu (\texttt {OnionProtocol.h})}{26}{subsection.5.0.3}%
-\contentsline {chapter}{\numberline {6}testy}{29}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Podsumowanie}{31}{chapter.7}%
-\contentsline {chapter}{Bibliografia}{33}{section*.9}%
+\contentsline {chapter}{\numberline {4}projekt rozwiązania}{23}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Fromat Pakietu}{23}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Źródło listy przekaźników}{25}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Metoda komunikacji z przekaźnikiem}{25}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Metoda uwierzytelnienia przekaźnika}{25}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Metoda budowania obwodu}{25}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Metoda szyfrowania wiadomości}{26}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Metoda odszyfrowania warstwy}{26}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Metoda otrzymania odpowiedzi}{26}{section.4.8}%
+\contentsline {chapter}{\numberline {5}implementacja}{27}{chapter.5}%
+\contentsline {subsection}{\numberline {5.0.1}Klient (\texttt {OnionClient})}{27}{subsection.5.0.1}%
+\contentsline {subsection}{\numberline {5.0.2}Losowość (\texttt {OnionRandom})}{28}{subsection.5.0.2}%
+\contentsline {subsection}{\numberline {5.0.3}Stałe i struktury protokołu (\texttt {OnionProtocol.h})}{28}{subsection.5.0.3}%
+\contentsline {chapter}{\numberline {6}testy}{31}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Podsumowanie}{33}{chapter.7}%
+\contentsline {chapter}{Bibliografia}{35}{section*.10}%
