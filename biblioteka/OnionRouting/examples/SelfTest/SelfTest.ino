@@ -1,4 +1,4 @@
-// Samotestujący się szkic: część offline + część z serwerem.
+// szkic przechodzący przez wszystkie funkcje biblioteki i sprawdzający ich działanie.
 // Wynik na Serial: PASS/FAIL dla każdego testu i podsumowanie.
 #include <RelayDirectory.h>
 #include <helpers/network.h>
@@ -28,7 +28,7 @@ const uint8_t KEY_C[32] = { 0xC1 };
 // Arduino wstawia prototypy na początek pliku.
 struct TcpSrvStats { int active = 0, graceful = 0, total = 0; };
 
-// ---------- mini framework ----------
+// framework 
 static int g_checks = 0, g_failed = 0;
 
 #define CHECK(cond) do { g_checks++; if (!(cond)) { g_failed++; \
@@ -37,7 +37,7 @@ static int g_checks = 0, g_failed = 0;
 #define RUN(test) do { int before = g_failed; Serial.printf("[%s]\n", #test); test(); \
     Serial.println(g_failed == before ? "  PASS" : "  ^^^ FAILED"); } while (0)
 
-// ---------- testy offline ----------
+// testy offline 
 void test_hex_roundtrip() {
     char hex[65];
     CHECK(convertBytesToHex(KEY_A, 32, hex, sizeof(hex)));
@@ -126,7 +126,7 @@ void test_decode_rejects_bad_nodes() {
     CHECK(!directoryDecodeNode(nullptr, r));
 }
 
-// ---------- testy z serwerem ----------
+// testy z serwerem
 void test_register_returns_ipv6() {
     IPAddress addr;
     CHECK(directoryRegisterNode(DIRECTORY, NodeKind::Relay, 8080, KEY_A, &addr));
@@ -240,7 +240,7 @@ void test_client_unreachable_server() {
     CHECK(millis() - t0 < 4 * 5500);                                   // 4 operacje, każda z timeoutem 5 s
 }
 
-// ---------- testy biblioteki TCP (RelayConnection) ----------
+// testy biblioteki TCP (RelayConnection)
 // Wymagają tcp_test_server.py. Protokół: ramka = [op:1][len:1][payload:len]
 //   'E' echo | 'C' serwer zamyka | 'S' [n][interwał*10ms] serwer sam sypie n ramek
 //   z licznikiem | 'I' statystyki serwera "aktywne,zamknięte_grzecznie,wszystkie"
@@ -629,7 +629,7 @@ void test_tcp_open_close_cycles_no_leak() {
     CHECK(used < 8192);                                                // TIME_WAIT-y mieszczą się w tym budżecie
 }
 
-// --- heartbeat (blokujące zapytanie TCP do katalogu) przy otwartych połączeniach TCP ---
+//heartbeat (blokujące zapytanie TCP do katalogu) przy otwartych połączeniach TCP
 
 void test_tcp_heartbeat_blocking_with_open_connections() {
     RelayConnection c[3];

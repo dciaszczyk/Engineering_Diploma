@@ -132,7 +132,7 @@ Wnioski [TODO]
 
     Zakres pracy obejmuje: 
     \begin{itemize}
-        \item Przegląd literatury,
+        \item przegląd literatury,
         \item określenie wymagań funkcjonalnych spełniających założenia trasowania cebulowego,
         \item projekt i wykonanie prostej sieci z nałożoną techniką trasowania cebulowego oraz monitorowaniem przesyłanych pakietów,
         \item przygotowanie programów pozwalających na komunikację po sieci nakładkowej z wyjściem na zarówno węzeł należący do sieci, jak i węzeł zewnętrzny,
@@ -413,18 +413,18 @@ Wnioski [TODO]
 
     \chapter{projekt rozwiązania}
 
-    Prototypy przedstawione w poprzednim rozdziale są wystarczające aby przejść do projektu rozwiązania. Na rozwiązanie składają się następujące elementy tworzące bibliotekę
+    Prototypy przedstawione w rozdziale trzecim są wystarczające aby przejść do projektu rozwiązania. Na rozwiązanie składają się następujące elementy tworzące bibliotekę
     umożliwiającą komunikację z pomocą trasowania cebulowego:
 
     \begin{itemize}
-        \item Format pakietu.
-        \item Źródło listy przekaźników.
-        \item Metoda komunikacji z przekaźnikiem.
-        \item Metoda uwierzytelnienia przekaźnika.
-        \item Metoda szyfrowania wiadomości.
-        \item Metoda budowania obwodu.
-        \item Metoda odszyfrowania warstwy.
-        \item Metoda otrzymania odpowiedzi.
+        \item format pakietu,
+        \item źródło listy przekaźników,
+        \item metoda komunikacji z przekaźnikiem,
+        \item metoda uwierzytelnienia przekaźnika,
+        \item metoda szyfrowania wiadomości,
+        \item metoda budowania obwodu,
+        \item metoda odszyfrowania warstwy,
+        \item metoda otrzymania odpowiedzi.
     \end{itemize}
 
     Zostaną one omówione w następujących sekcjach.
@@ -433,8 +433,18 @@ Wnioski [TODO]
 
     U podstawy przesyłania informacji własnym protokołem jest format pakietu. Bez niego, odbiorca nie zrozumie co mu przekazujemy, ani nie będzie wiedział czy otrzymał całość.
     Jak wspomniałem przy omawianiu wymagań dla implementacji tej techniki, dobrym wzorcem formatu pakietu jest ten używany przez sieć Tor\cite{tor_spec}. Cechuje się on
-    długością pakietu 514 bajtów, w której analogicznie przenaczamy w komórce 5 bajtów na nagłówek jawny (dla przekaźników 4 bajty na ID obwodu, i jeden na komendę, dla 
-    przekaźnika wyjściowego oraz budowania obwodu 4 bajty na adres IPv4 oraz 1 na komendę), a ostatnie 509 na wiadomość. Taki format jest wygodny, ponieważ pozwala 
+    długością pakietu 514 bajtów, w której przenacza się w komórce 5 bajtów na nagłówek jawny (cztery bajty na ID obwodu, i jeden na komendę), a ostatnie 509 bajtów na przekazywaną zawartość. 
+    Na te 509 bajtów składa się kolejne 17 bajtów nagłówka (8 bajtów wyzerowane aby rozpoznać że komórka jest dla przekaźnika, kolejne 8 to weryfikacja integralności
+    wiadomości, a ostatni bajt to komenda) oraz pozostałe 493 bajty na dane. Daje to wykorzystanie maksymalnie ~96\% przesyłanych bajtów na faktyczne dane. Dodatkowo
+    przesyłane dane są obciążone wielkością nagłówków poszczególnych warstw modelu OSI, to jest IPv6 (40 bajtów), .
+    
+    \begin{figure}[H]
+	    \centering \includegraphics[width=16cm]{rysunki/osi_model.webp} 
+	    \caption{Schemat modelu OSI\cite{osi_model}}
+	    \label{rys:osi_model}
+    \end{figure}
+    
+    na  Taki format jest wygodny, ponieważ pozwala 
     na obsługę wielu połączeń bez znajomości adresów IP kolejnych przeskoków za pomocą ID obwodów. pozostałe 509 bajtów natomiast jest wykorzystywane w różny sposób w
     zależności od komendy, przy tworzeniu obwodu przenosząc wersję protokołu oraz kod uwierzytelniający wiadomość przy powrocie (MAC), destroy zostawiający pusty oraz 
     w przypadku przekazywania wiadomość owinięta jest w 12 bajtowy nonce (Number Used Once) oraz 16 bajtowy tag, oraz poprzedzona 2 bajtami na długość. Dla każdej wiadomości
@@ -444,13 +454,13 @@ Wnioski [TODO]
     Protokół obsługuje następujące polecenia: 
 
     \begin{itemize}
-        \item DESTROY - Zamyka obwód bez odpowiedzi zwrotnej.
-        \item CREATE - Wykorzystywane do tworzenia obwodu, konkretnie do dołączania kolejnego przekaźnika. Przesyła wersję protokołu i klucz.
-        \item CREATED - Zwrotka zawierająca tag do weryfikacji zgodności przesyłanej wiadomości oraz uwierzytelnia się swoim kluczem prywatnym. 
-        \item EXTEND - Przedłużenie obwodu.
-        \item EXTENDED - Zwrotka przedłużenia analogiczna do tworzenia.
-        \item RELAY - Służy do przekazania wiadomości do następnego przekaźnika w obwodzie.
-        \item DATA - Składa się z IPv4 i portu, długości wiadomości i danych. Przekaźnik wychodzący wysyła dzięki temu wiadomość do odbiorcy.
+        \item DESTROY - Zamyka obwód bez odpowiedzi zwrotnej,
+        \item CREATE - Wykorzystywane do tworzenia obwodu, konkretnie do dołączania kolejnego przekaźnika. Przesyła wersję protokołu i klucz,
+        \item CREATED - Zwrotka zawierająca tag do weryfikacji zgodności przesyłanej wiadomości oraz uwierzytelnia się swoim kluczem prywatnym, 
+        \item EXTEND - Przedłużenie obwodu,
+        \item EXTENDED - Zwrotka przedłużenia analogiczna do tworzenia,
+        \item RELAY - Służy do przekazania wiadomości do następnego przekaźnika w obwodzie,
+        \item DATA - Składa się z IPv4 i portu, długości wiadomości i danych. Przekaźnik wychodzący wysyła dzięki temu wiadomość do odbiorcy,
         \item DATA\_REPLY - Składa się ze statusu, nonce, długości i odpowiedzi.
     \end{itemize}
 
