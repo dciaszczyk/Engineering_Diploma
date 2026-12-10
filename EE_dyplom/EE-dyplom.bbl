@@ -171,6 +171,14 @@
       \verb https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router
       \endverb
     \endentry
+    \entry{wireshark}{misc}{}{}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://wiki.wireshark.org/}{https://wiki.wireshark.org/}}
+      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{title}{Dokumentacja Wireshark}
+    \endentry
     \entry{esp_mqtt}{misc}{}{}
       \field{sortinit}{e}
       \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
