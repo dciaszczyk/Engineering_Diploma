@@ -52,30 +52,6 @@
       \field{title}{How many devices are connected to the IoT?}
       \field{year}{2025}
     \endentry
-    \entry{json_spec}{manual}{}{}
-      \name{author}{1}{}{%
-        {{hash=ca0418f0dc334d743a5a6f847b734863}{%
-           family={Blanchon},
-           familyi={B\bibinitperiod},
-           given={Benoît},
-           giveni={B\bibinitperiod}}}%
-      }
-      \strng{namehash}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{fullhash}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{fullhashraw}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{bibnamehash}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{authorbibnamehash}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{authornamehash}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{authorfullhash}{ca0418f0dc334d743a5a6f847b734863}
-      \strng{authorfullhashraw}{ca0418f0dc334d743a5a6f847b734863}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{edition}{Version 7}
-      \field{note}{\href{https://arduinojson.org/v7/api/}{<https://arduinojson.org/v7/api/>}}
-      \field{title}{ArduinoJson API Reference}
-    \endentry
     \entry{prezentacja_cisco}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=7b1d1185b835814de783483f686e9825}{%
@@ -118,6 +94,13 @@
       \field{labeltitlesource}{title}
       \field{howpublished}{\href{https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/}{<https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/>}}
       \field{title}{HTTP vs. HTTPS: What are the differences?}
+    \endentry
+    \entry{coap_lib}{misc}{}{}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://github.com/hirotakaster/CoAP-simple-library}{<https://github.com/hirotakaster/CoAP-simple-library>}}
+      \field{title}{CoAP library}
     \endentry
     \entry{cryptobench}{misc}{}{}
       \field{sortinit}{C}
@@ -180,6 +163,13 @@
       \verb{url}
       \verb https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router
       \endverb
+    \endentry
+    \entry{esp_mqtt}{misc}{}{}
+      \field{sortinit}{e}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://docs.espressif.com/projects/esp-mqtt/en/latest/esp32/}{<https://docs.espressif.com/projects/esp-mqtt/en/latest/esp32/>}}
+      \field{title}{esp-mqtt library}
     \endentry
     \entry{esp32_datasheet}{manual}{}{}
       \list{organization}{1}{%
@@ -255,12 +245,45 @@
       \endverb
       \keyw{Routing;Internet of Things;Protocols;Cryptography;Servers}
     \endentry
+    \entry{httpclient}{misc}{}{}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://github.com/amcewen/HttpClient}{<https://github.com/amcewen/HttpClient>}}
+      \field{title}{HTTPClient library}
+    \endentry
+    \entry{ieee80211_spec}{misc}{}{}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://standards.ieee.org/standard/802_11-2024.html}{<https://standards.ieee.org/standard/802\_11-2024.html>}}
+      \field{title}{IEEE 802.11-2020 - IEEE Standard for Information Technology--Telecommunications and information exchange between systems Local and metropolitan area networks--Specific requirements Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications}
+    \endentry
+    \entry{ipv6_spec}{misc}{}{}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://www.rfc-editor.org/info/rfc8200/}{<https://www.rfc-editor.org/rfc/rfc8200>}}
+      \field{title}{Internet Protocol, Version 6 (IPv6) Specification}
+    \endentry
     \entry{aes_lib}{misc}{}{}
       \field{sortinit}{m}
       \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
       \field{labeltitlesource}{title}
       \field{howpublished}{\href{https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h}{<https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h>}}
       \field{title}{mbedtls/aes.h}
+    \endentry
+    \entry{osi_model}{misc}{}{}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labeltitlesource}{title}
+      \field{title}{OSI Model}
+      \verb{urlraw}
+      \verb https://commons.wikimedia.org/wiki/File:Kapsu%C5%82kowanie_danych_wg_modelu_odniesienia_OSI.svg
+      \endverb
+      \verb{url}
+      \verb https://commons.wikimedia.org/wiki/File:Kapsu%C5%82kowanie_danych_wg_modelu_odniesienia_OSI.svg
+      \endverb
     \endentry
     \entry{relay_requirement}{misc}{}{}
       \field{sortinit}{R}
@@ -371,6 +394,13 @@
       \field{edition}{commit SHA = 5ae6ee90c2753efb90d277aaa28bca59aaba0250}
       \field{note}{\href{https://spec.torproject.org/}{<https://spec.torproject.org/>}}
       \field{title}{Tor Specifications}
+    \endentry
+    \entry{tcp_spec}{misc}{}{}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\href{https://www.rfc-editor.org/info/rfc9293/}{<https://www.rfc-editor.org/rfc/rfc9293>}}
+      \field{title}{Transmission Control Protocol (TCP)}
     \endentry
   \enddatalist
 \endrefsection

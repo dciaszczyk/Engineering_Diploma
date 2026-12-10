@@ -1,0 +1,18 @@
+\babel@toc {polish}{}\relax 
+\babel@toc {polish}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1}{\ignorespaces Schemat komunikacji techniką trasowania cebulowego, opracowanie własne na podstawie artykułu\blx@tocontentsinit {0}\cite {tor_onion}, z linią ukośną oraz kolejnymi liniami równoległymi symbolizującymi warstwy szyfrowania}}{10}{figure.caption.2}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Diagram of communication using the onion routing technique, own elaboration based on the article\blx@tocontentsinit {0}\cite {tor_onion}, with a diagonal line and successive parallel lines symbolizing encryption layers}}{14}{figure.caption.4}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3}{\ignorespaces przykładowa lista przeskoków pomiędzy siecią domową autora a adresem dns google, opracowanie własne}}{22}{figure.caption.5}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Uproszczony schemat komunikacji po \gls {http}, opracowanie własne na podstawie artykułu\blx@tocontentsinit {0}\cite {http_insecure}}}{22}{figure.caption.6}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Ciąg bajtów przesłany z prostej aplikacji FastAPI w odpowiedzi na zapytanie GET z mikrokontrolera, z wiadomością czytelną dla każdego}}{23}{figure.caption.7}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Bajty pokazujące działanie prototypu}}{24}{figure.caption.9}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Bajty pokazujące działanie prototypu}}{25}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8}{\ignorespaces Schemat modelu OSI\blx@tocontentsinit {0}\cite {osi_model}}}{28}{figure.caption.11}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Uproszczony schemat tworzenia obwodu Onion Routing, opracowanie\blx@tocontentsinit {0}\cite {circuit_basic}}}{30}{figure.caption.12}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
