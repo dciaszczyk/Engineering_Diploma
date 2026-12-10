@@ -49,21 +49,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \streszczeniepracy{
 
-Celem tej pracy dyplomowej była analiza oraz implementacja techniki trasowania cebulowego (ang. Onion Routing) 
-na mikrokontrolerach z rodziny ESP32. W pracy  zbadano możliwości wykorzystania tej techniki w urządzeniach wbudowanych oraz
-opracowano biblioteki w języku C++ umożliwiające ESP32 pełnienie funkcji klientów oraz przekaźników. Prototypy zostały zaimplementowane w formie szkiców 
-(ang. sketch) arduino, natomiast końcowe rozwiązanie w oparciu o zadania systemu FreeRTOS. Ocenie podległ także wpływ zastosowania 
-trasowania cebulowego na wydajność komunikacji, w szczególności na opóźnienia w dostarczaniu wiadomości, szybkość transmisji oraz 
-wykorzystanie zasobów obliczeniowych i pamięciowych mikrokontrolerów. W pracy przeanalizowano ograniczenia implementacyjne związane z 
-koniecznością ustanawiania tras komunikacyjnych, przechowywania informacji o przekaźnikach oraz wielokrotnego szyfrowania i odszyfrowywania przesyłanych danych. Ponadto 
-zbadano potencjalne słabości rozwiązania, takie jak analiza czasowa ruchu sieciowego czy ryzyko związane z węzłem wyjściowym w przypadku braku dodatkowego 
-szyfrowania end-to-end. 
+Celem tej pracy dyplomowej jest analiza oraz implementacja techniki trasowania cebulowego (ang. Onion Routing) 
+na mikrokontrolerach z rodziny ESP32. W ramach pracy zbadano możliwości wykorzystania tej techniki w urządzeniach wbudowanych oraz
+opracowano biblioteki w języku C++ umożliwiające ESP32 pełnienie funkcji klienta oraz przekaźnika (ang. relay). Prototypy zaimplementowano w formie szkiców 
+(ang. sketch) arduino, natomiast końcowe rozwiązanie jest dostępne jako biblioteka którą również można wykorzystać w szkicach. Ocenie podległ także wpływ 
+zastosowania trasowania cebulowego na wydajność komunikacji, w szczególności na opóźnienia w dostarczaniu danych, procent bajtów przeznaczonych na 
+przesyłane dane, szybkość transmisji oraz wykorzystanie zasobów obliczeniowych i pamięciowych mikrokontrolerów. W pracy przeanalizowano ograniczenia 
+implementacyjne związane z koniecznością znajdywania obwodów (ang. circuits) trasowania, przechowywania informacji o przekaźnikach oraz wielokrotnego szyfrowania i 
+odszyfrowywania przesyłanych danych. Ponadto zbadano potencjalne słabości rozwiązania, takie jak analiza czasowa ruchu sieciowego, oznaczanie pakietów czy 
+ryzyko związane z węzłem wyjściowym w przypadku braku dodatkowego szyfrowania \gls{E2E}. 
 
-Na potrzeby tej pracy inżynierskiej powstały prototypy prezentujące komunikację standardowymi protokołami http/https, MQTT (Message Queuing Telemetry Transport) i CoAP 
-(Constrained Application Protocol) , jak i stopniowe wprowadzanie techniki
-trasowania cebulowego celem zaprezentowania efektu który zapewnia w przesłanianiu informacji o uczestnikach komunikacji. Dodatkowo, powstał zbiór testów wydajnościowych
-napisanych w języku Python. [TODO streszczenie wyników] Końcowo, powstały programy w C realizujące technikę trasowania cebulowego jako klient jak i przekaźnik na 
-mikrokontrolerach z rodziny ESP32, oraz analizy identyfikujące sensowne zastosowania dla techniki trasowania cebulowego na tych mikrokontrolerach. Analizy wydajnościowe
+Na potrzeby tej pracy inżynierskiej powstały prototypy stopniowo wprowadzające technikę trasowania cebulowego prezentujące efekt który zapewnia w przesłanianiu 
+informacji o uczestnikach komunikacji oraz porównujące komunikację standardowymi protokołami http/https, \gls{MQTT} i \gls{CoAP} z zaimplementowanym protokołem. 
+Dodatkowo, powstał zbiór testów poszczególnych funkcji bibilioteki, jak i wydajnościowych całego rozwiązania, również przeprowadzanych na mikrokontrolerze.
+[TODO streszczenie wyników] Końcowym wynikiem pracy są programy realizujące technikę trasowania cebulowego jako klient jak i przekaźnik na mikrokontrolerach 
+z rodziny ESP32, oraz analizy identyfikujące sensowne zastosowania dla techniki trasowania cebulowego na tych mikrokontrolerach. Analizy wydajnościowe
 rozwiązania sugerują to i owo.
 
 Wnioski [TODO]
@@ -73,6 +73,26 @@ Wnioski [TODO]
 \slowakluczowe{ESP32, trasowanie cebulowe, szyfrowanie komunikacji, protokoły sieciowe}
 
 \thesisabstract{
+
+The aim of this diploma thesis is the analysis and implementation of the Onion Routing technique on microcontrollers from the ESP32 family. 
+The possibilities of using this technique in embedded devices were examined as part of the work, and C++ libraries were developed enabling the ESP32 to act as a 
+client and a relay. 
+The prototypes were implemented in the form of Arduino sketches, while the final solution is available as a library that can also be used in sketches. The impact
+of using onion routing on communication performance was also assessed, in particular on data delivery delays, the percentage of bytes allocated to 
+transmitted data, transmission speed, and the use of computational and memory resources of the microcontrollers. The work analyzed implementation limitations 
+related to the need to establish routing circuits, store information about relays, and repeatedly encrypt and decrypt transmitted data. In addition, 
+potential weaknesses of the solution were examined, such as timing analysis of network traffic, packet tagging, and the risk associated with the exit node in 
+the absence of additional \gls{E2E} encryption.
+
+For the purposes of this engineering thesis, prototypes were created that gradually introduce the onion routing technique, presenting the effect it provides in 
+obscuring information about communication participants and comparing communication using standard http/https, \gls{MQTT}, and \gls{CoAP} protocols with the 
+implemented protocol. Additionally, a set of tests was created for individual library functions as well as for the performance of the entire solution, also 
+conducted on the microcontroller.
+[TODO summary of results] The final result of the work are programs implementing the onion routing technique as both a client and a relay on microcontrollers 
+from the ESP32 family, as well as analyses identifying reasonable applications for the onion routing technique on these microcontrollers. Performance analyses 
+of the solution suggest this and that.
+
+Conclusions [TODO]
 
 } % end of abstract
 
@@ -84,31 +104,24 @@ Wnioski [TODO]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
     % Strony nagłówkowe
-    % Headers
     \frontpages
 
-    % Właściwa treść jest w pliku tekst/main.tex
-    % Real contents is in tekst/main.tex
-    %\input{tekst/main}
-
-    % Rozdziały zaczynają się od "chapter"
     \chapter{Wstęp}
-    % Praca podzielona na mniejsze pliki włączane za pomocą input
-    % Zajrzyj do pliku tekst/wstep.tex
-    %\input{tekst/wstep}
-    Urządzenia Internetu Rzeczy (IoT) z roku na rok produkują oraz przesyłają coraz więcej danych\cite{prezentacja_cisco}. Wynika to z coraz powszechniejszego 
-    wykorzystania ich do zbierania statystyk oraz regulowania działania wszelkich struktur oraz mechanizmów\cite{soax_iot_count}. Ze względu na ograniczone 
-    zasoby sprzętowe urządzeń IoT, ich funkcje również są projektowane jak najprościej, 
+
+    Urządzenia \gls{iot} z roku na rok produkują oraz przesyłają coraz więcej danych\cite{prezentacja_cisco}. Jest to spowodowane coraz powszechniejszym 
+    wykorzystaniem ich do zbierania statystyk oraz regulowania działania wszelkich struktur oraz mechanizmów\cite{soax_iot_count}. Ze względu na ograniczone 
+    zasoby sprzętowe urządzeń \gls{iot}, ich funkcje również są projektowane jak najprościej, 
     w tym warstwa komunikacyjna, często nie poświęcając jej należytej uwagi\cite{vuln_disclosure}. 
     Przeważnie stosują standardowe protokoły komunikacyjne, wykorzystanie których w większości sytuacji jest adekwatnym rozwiązaniem\cite{Survey_WOT}. 
-    Jednak w przypadku urządzeń wbudowanych przesyłających szczególnie wrażliwe dane, poza standardowym szyfrowaniem przesyłanej wiadomości oferowanego na przykład przez TLS 
-    (ang. Transport Layer Security), pożądane może też być ukrycie z kim odbywa się sama komunikacja. Takie rozwiązanie zapewnia technika trasowania cebulowego 
+    Jednak w przypadku urządzeń wbudowanych przesyłających szczególnie wrażliwe dane, poza standardowym szyfrowaniem przesyłanej wiadomości oferowanego na 
+    rzykład przez \gls{TLS}, pożądane może też być ukrycie z kim odbywa się sama komunikacja. Takie rozwiązanie zapewnia technika trasowania cebulowego 
     (ang. Onion routing), z najbardziej znaną implementacją realizowaną przez protokoły sieci nakładkowej Tor\cite{tor_onion,ieee_dw_survey}. Sama technika trasowania 
     cebulowego wzięła nazwę ze względu na szyfrowanie przesyłanej wiadomości kilkukrotnie, w warstwach nałożonych jedna na drugą, co przypomina swoją budową cebulę. Aby 
-    przesłać wiadomość tą techniką nadawca najpierw wybiera kilka przekaźników (ang. relays) tworząc z nich obwód (ang. circuit) przez który wiadomość zostanie 
+    przesłać wiadomość tą techniką nadawca najpierw wybiera kilka przekaźników tworząc z nich obwód przez który wiadomość zostanie 
     przesłana. Następnie wiadomość jest szyfrowana tak, aby każdy kolejny przekaźnik mógł odszyfrować po jednej warstwie z danej wiadomości aż do przesłania odszyfrowanych 
-    danych przez ostatni przekaźnik do odbiorcy. W ten sposób tylko nadawca zna całą trasę wiadomości, natomiast przekaźniki znają co najwyżej odbiorcę albo nadawcę, nigdy 
-    obu na raz. Sam odbiorca również widzi wiadomość tak jakby została nadana przez ostatni przekaźnik, nie nadawcę. 
+    danych przez ostatni przekaźnik do odbiorcy. W ten sposób tylko nadawca zna całą trasę wiadomości, natomiast przekaźniki znają co najwyżej odbiorcę albo 
+    nadawcę, nigdy obu na raz. Sam odbiorca również widzi wiadomość tak jakby została nadana przez ostatni przekaźnik, nie nadawcę. 
+
     \begin{figure}[H]
 	    \centering \includegraphics[width=16cm]{rysunki/trasowanie.png} 
 	    \caption{Schemat komunikacji techniką trasowania cebulowego, opracowanie własne na podstawie artykułu\cite{tor_onion}, z linią ukośną oraz kolejnymi liniami 
@@ -117,69 +130,139 @@ Wnioski [TODO]
     \end{figure}
 
     Dla wiadomości zwrotnej można odwrócić kolejność, gdzie 
-    z kolei przekaźniki szyfrują warstwa po warstwie całą wiadomość, tak aby tylko oryginalny nadawca mógł odszyfrować całą odpowiedź. Implementacja techniki trasowania
-    cebulowego na urządzeniach o ograniczonych zasobach, takich jak mikrokontrolery, nie jest standardem\cite{iot_tor_usage}. Implementacje tej techniki na urządzeniach 
-    wbudowanych są rzadkie, 
+    z kolei przekaźniki szyfrują warstwa po warstwie całą wiadomość, tak aby tylko oryginalny nadawca mógł odszyfrować całą odpowiedź. Implementacja techniki 
+    trasowania cebulowego na urządzeniach o ograniczonych zasobach, takich jak mikrokontrolery, nie jest standardem\cite{iot_tor_usage}. 
+    Implementacje tej techniki na urządzeniach wbudowanych są rzadkie, 
     oraz nieutrzymywane. Wynika to z niewielkiego obszaru gdzie poświęcenie zasobów mikrokontrolera w tym celu ma sens, obszaru jednak istniejącego. Mikrokontrolery z rodziny 
-    ESP32 stanowią idealny punkt startowy do wprowadzenia takiej implementacji dzięki ich wbudowanemu modułowi Wi-Fi oraz sprzsętowych akceleratorów algorytmów AES (ang. 
-    Advanced Encryption Standard), SHA (ang. Secure Hash Algorithms), RSA (ang. Rivest–Shamir–Adleman)
-    oraz ECC(ang. Elliptic-Curve Cryptography)\cite{esp32_datasheet}. Wykorzystanie urządzeń z rodziny ESP32 z trasowaniem cebulowym nie jest jednak dokładnie 
-    przebadane ani udokumentowane, a obciążenie które ta technika wprowadza nie zostało zmierzone. 
+    ESP32 stanowią idealny punkt startowy do wprowadzenia takiej implementacji dzięki ich wbudowanemu modułowi Wi-Fi oraz sprzętowych akceleratorów algorytmów 
+    \gls{AES}, \gls{SHA}, \gls{RSA} oraz \gls{ECC}\cite{esp32_datasheet}. Wykorzystanie urządzeń z rodziny ESP32 z trasowaniem cebulowym nie jest jednak 
+    dokładnie przebadane ani udokumentowane, a obciążenie które ta technika wprowadza nie zostało zmierzone. 
     
-    Celem pracy jest zaprojektowanie, implementacja oraz analiza obciążenia techniki trasowania cebulowego z wykorzystaniem mikrokontrolera ESP32 jako klienta oraz lekkiego 
-    przekaźnika. Praca ma odpowiedzieć na pytanie, w jakich scenariuszach IoT takie rozwiązanie jest praktycznie wykonalne oraz sensowne, a w jakich jego wady przeważają nad
-    zaletami. 
+    Celem pracy jest zaprojektowanie, implementacja oraz analiza obciążenia techniki trasowania cebulowego z wykorzystaniem mikrokontrolera ESP32 jako klienta 
+    oraz przekaźnika. Praca ma odpowiedzieć na pytanie, w jakich scenariuszach \gls{iot} takie rozwiązanie jest praktycznie wykonalne oraz sensowne, a w jakich 
+    przypadkach jego wady przeważają nad zaletami. 
 
     Zakres pracy obejmuje: 
     \begin{itemize}
         \item przegląd literatury,
         \item określenie wymagań funkcjonalnych spełniających założenia trasowania cebulowego,
-        \item projekt i wykonanie prostej sieci z nałożoną techniką trasowania cebulowego oraz monitorowaniem przesyłanych pakietów,
-        \item przygotowanie programów pozwalających na komunikację po sieci nakładkowej z wyjściem na zarówno węzeł należący do sieci, jak i węzeł zewnętrzny,
+        \item projekt i wykonanie prostej sieci lokalnej z nałożoną techniką trasowania cebulowego oraz monitorowaniem przesyłanych pakietów,
+        \item przygotowanie programów pozwalających na komunikację po sieci nakładkowej z wyjściem na węzeł zewnętrzny,
         \item testy zaimplementowanego rozwiązania na fizycznym układzie złożonym z sieci mikrokontrolerów, 
         \item podsumowanie i wnioski.
     \end{itemize}
 
     Część praktyczna została zrealizowana z wykorzystaniem płytek deweloperskich bazujących na ESP32-S3-WROOM-1\cite{s3_wroom_datasheet} oraz środowiska Arduino 
     IDE\cite{ide_docs}. Kryptografia realizowana jest
-    za pomocą sprzętowych akceleratorów ESP32 oraz bibliotek dostosowanych do systemów wbudowanych (mbedtls/aes.h\cite{aes_lib} na przykład, 
-    do rozwinięcia, opcja wyłączonego ADC?). 
-    Zaimplementowane rozwiązanie zostało porównane z różnymi konfiguracjami bardziej standardowych rozwiązań (biblioteka httpclient.h zapewnia http i https, alternatywnie można
-    porównać z implementacją tls, ale https to samo używa, MQTT i CoAP to lepsze rozwiązania pod embedded).
+    za pomocą sprzętowych akceleratorów ESP32 oraz bibliotek dostosowanych do systemów wbudowanych (mbedtls/aes.h\cite{aes_lib}), a jako źródło entropii służą
+    zakłócenia generowane przez włączony moduł \gls{WiFi}, który i tak wykorzystujemy aby uzyskać połączenie z siecią. 
+    Zaimplementowane rozwiązanie zostało porównane z różnymi konfiguracjami bardziej standardowych rozwiązań (biblioteka httpclient.h\cite{httpclient} zapewnia 
+    http i https, MQTT jest dostępne w bibliotece esp-mqtt\cite{esp_mqtt}, a CoAP w bibliotece CoAP-simple=library\cite{coap_lib}). 
     
     \section{Struktura pracy}
     \label{sec:struktura}
     
-    Praca składa się z rozdziałów. Ilu? Nie wiem. Planuję te:
+    Praca składa się z siedmiu rozdziałów. Są one następujące:
 
      \begin{itemize}
          \item Rozdział 1 (niniejszy) - wprowadzenie w temat, opis problemu, cel i zakres pracy.
          
-         \item Rozdział 2 - analiza wymagań: charakteryzacja techniki trasowania cebulowego, oraz przedstawienie metody spełnienia jej założeń.
+         \item Rozdział 2 - analiza wymagań: charakterystyka techniki trasowania cebulowego, oraz przedstawienie metody spełnienia jej założeń.
          
-         \item Rozdział 3 - prototypy teoretyczne: przedstawienie prototypów porównujących kluczowe różnice między trasowaniem cebulowym, a bardziej klasycznymi metodami
-         przesyłania pakietów.
+         \item Rozdział 3 - prototypy teoretyczne: przedstawienie prototypów porównujących kluczowe różnice między trasowaniem cebulowym, a bardziej klasycznymi 
+         metodami przesyłania pakietów.
          
-         \item Rozdział 4 - projekt rozwiązania: architektura sieci testowej, opis funkcjonalny API modułu trasowania oraz przekaźnika, zebranie metod realizujących trasowanie cebulowe
-         w pełni.
+         \item Rozdział 4 - projekt rozwiązania: architektura sieci testowej, opis funkcjonalny API modułu trasowania oraz przekaźnika, zebranie metod 
+         realizujących założenia trasowania cebulowego.
          
          \item Rozdział 5 - implementacja: prezentacja zaimplementowanego trasowania jak i najważniejszych elementów rozwiązania.
          
-         \item Rozdział 6 - testy: porównanie wydajnościowe z innymi metodami przesyłu pakietów, testy bezpieczeństwa kryptograficznego przesyłanych danych, analiza sensownych zastosowań
-         rozwiązania.
+         \item Rozdział 6 - testy: porównanie wydajnościowe z innymi metodami przesyłania pakietów, analiza bezpieczeństwa kryptograficznego przesyłanych 
+         danych oraz sensownych zastosowań rozwiązania.
          
          \item Rozdział 7 - podsumowanie: osiągnięte cele, ograniczenia, napotkane problemy, możliwości rozwoju.
      \end{itemize}
 
     %koniec wstepu
+
+    \chapter{Introduction}
+
+    \gls{iot} devices produce and transmit more and more data every year\cite{prezentacja_cisco}. This is caused by their increasingly widespread use for 
+    collecting statistics and regulating the operation of all kinds of structures and mechanisms\cite{soax_iot_count}. Due to the limited hardware resources 
+    of \gls{iot} devices, their functions are also designed as simply as possible, including the communication layer, often without devoting due attention to 
+    it\cite{vuln_disclosure}. They usually use standard communication protocols, the use of which is in most situations an adequate solution\cite{Survey_WOT}. 
+    However, in the case of embedded devices transmitting particularly sensitive data, in addition to the standard encryption of the transmitted message 
+    offered, for example, by \gls{TLS}, it may also be desirable to hide with whom the communication itself takes place. Such a solution is provided by the 
+    onion routing technique, with the most famous implementation carried out by the Tor overlay network protocols\cite{tor_onion,ieee_dw_survey}. The onion 
+    routing technique itself takes its name from encrypting the transmitted message multiple times, in layers superimposed on one another, which resembles an 
+    onion in its structure. To send a message using this technique, the sender first selects several relays, forming from them a circuit through which the 
+    message will be transmitted. Then the message is encrypted so that each successive relay can decrypt one layer of the given message until the last relay 
+    sends the decrypted data to the recipient. In this way, only the sender knows the entire route of the message, while the relays know at most the recipient 
+    or the sender, never both at once. The recipient also sees the message as if it had been sent by the last relay, not the sender.
+
+    \begin{figure}[H]
+	    \centering \includegraphics[width=16cm]{rysunki/trasowanie.png} 
+	    \caption{Diagram of communication using the onion routing technique, own elaboration based on the article\cite{tor_onion}, with a diagonal line and 
+        successive parallel lines symbolizing encryption layers}
+	    \label{rys:trasowanie}
+    \end{figure}
+
+    For a return message, the order can be reversed, where in turn the relays encrypt the entire message layer by layer, so that only the original sender can 
+    decrypt the entire response. The implementation of the onion routing technique on resource-constrained devices such as microcontrollers is not 
+    standard\cite{iot_tor_usage}. Implementations of this technique on embedded devices are rare and unmaintained. This results from the small area where 
+    devoting microcontroller resources for this purpose makes sense, an area that nevertheless exists. Microcontrollers from the ESP32 family constitute an 
+    ideal starting point for introducing such an implementation thanks to their built-in Wi-Fi module and hardware accelerators for \gls{AES}, \gls{SHA}, 
+    \gls{RSA}, and \gls{ECC} algorithms\cite{esp32_datasheet}. However, the use of ESP32 family devices with onion routing is not thoroughly researched or 
+    documented, and the overhead that this technique introduces has not been measured.
+
+    The aim of the work is to design, implement, and analyze the overhead of the onion routing technique using the ESP32 microcontroller as a client and a 
+    relay. The work is intended to answer the question in which \gls{iot} scenarios such a solution is practically feasible and reasonable, and in which cases 
+    its disadvantages outweigh its advantages.
+
+    The scope of the work includes:
+    \begin{itemize}
+        \item a literature review,
+        \item defining functional requirements meeting the assumptions of onion routing,
+        \item designing and building a simple local network with the onion routing technique superimposed and monitoring of transmitted packets,
+        \item preparing programs enabling communication over the overlay network with an exit to an external node,
+        \item tests of the implemented solution on a physical setup composed of a network of microcontrollers,
+        \item summary and conclusions.
+    \end{itemize}
+
+    The practical part was carried out using development boards based on ESP32-S3-WROOM-1\cite{s3_wroom_datasheet} and the Arduino IDE 
+    environment\cite{ide_docs}. Cryptography is performed using ESP32 hardware accelerators and libraries adapted to embedded systems 
+    (mbedtls/aes.h\cite{aes_lib}), and the source of entropy is the noise generated by the enabled \gls{WiFi} module, which we use anyway to obtain a connection 
+    to the network. The implemented solution was compared with various configurations of more standard solutions (the httpclient.h library\cite{httpclient} 
+    provides http and https, MQTT is available in the esp-mqtt library\cite{esp_mqtt}, and CoAP in the CoAP-simple=library\cite{coap_lib}).
+
+    \section{Structure of the work}
+    \label{sec:struktura}
+
+    The work consists of seven chapters. They are as follows:
+
+     \begin{itemize}
+         \item Chapter 1 (this one) - introduction to the topic, description of the problem, aim and scope of the work.
+
+         \item Chapter 2 - requirements analysis: characteristics of the onion routing technique, and presentation of the method for meeting its assumptions.
+
+         \item Chapter 3 - theoretical prototypes: presentation of prototypes comparing the key differences between onion routing and more classical methods of 
+         packet transmission.
+
+         \item Chapter 4 - solution design: architecture of the test network, functional description of the routing module and relay API, collection of methods 
+         implementing the assumptions of onion routing.
+
+         \item Chapter 5 - implementation: presentation of the implemented routing as well as the most important elements of the solution.
+
+         \item Chapter 6 - tests: performance comparison with other packet transmission methods, analysis of the cryptographic security of transmitted data and 
+         reasonable applications of the solution.
+
+         \item Chapter 7 - summary: achieved goals, limitations, encountered problems, development possibilities.
+     \end{itemize}
+
+    %end of introduction
     
-    % Można też wszystko pisać w jednym pliku ale będzie on duży
     \chapter{analiza wymagań}
     
-    % fragment nieużywany albo jeszcze niedodany można zakomentować
-    %\input{tekst/teoria}
-    %\input{tekst/donapisania}
-
     Rozdział ten ma na celu określenie konkretnych wymagań których realizacja spełnia ogólne założenia wynikające z tematu pracy. W tym celu poza określeniem wymagań 
     realizujących założenia trasowania cebulowego, należy także uwzględnić ograniczenia związane z implementacją na mikrokontrolerach. Za dobry punkt odniesienia służy
     dokumentacja protokołów sieci nakładkowej Tor\cite{tor_spec}, która także implementuje tą technikę, aczkolwiek w formie wielokrotnie przekraczającej możlwości urządzenia takiego jak
@@ -434,9 +517,13 @@ Wnioski [TODO]
     U podstawy przesyłania informacji własnym protokołem jest format pakietu. Bez niego, odbiorca nie zrozumie co mu przekazujemy, ani nie będzie wiedział czy otrzymał całość.
     Jak wspomniałem przy omawianiu wymagań dla implementacji tej techniki, dobrym wzorcem formatu pakietu jest ten używany przez sieć Tor\cite{tor_spec}. Cechuje się on
     długością pakietu 514 bajtów, w której przenacza się w komórce 5 bajtów na nagłówek jawny (cztery bajty na ID obwodu, i jeden na komendę), a ostatnie 509 bajtów na przekazywaną zawartość. 
-    Na te 509 bajtów składa się kolejne 17 bajtów nagłówka (8 bajtów wyzerowane aby rozpoznać że komórka jest dla przekaźnika, kolejne 8 to weryfikacja integralności
-    wiadomości, a ostatni bajt to komenda) oraz pozostałe 493 bajty na dane. Daje to wykorzystanie maksymalnie ~96\% przesyłanych bajtów na faktyczne dane. Dodatkowo
-    przesyłane dane są obciążone wielkością nagłówków poszczególnych warstw modelu OSI, to jest IPv6 (40 bajtów), .
+    Na te 509 bajtów składa się kolejne 19 bajtów nagłówka (8 bajtów wyzerowane aby rozpoznać że komórka jest dla przekaźnika, kolejne 8 to weryfikacja integralności
+    wiadomości, jeden bajt to komenda a ostatnie dwa to długość wiadomości) oraz pozostałe 491 bajtów na dane. Daje to wykorzystanie maksymalnie ~96\% 
+    przesyłanych bajtów na faktyczne dane. Dodatkowo
+    przesyłane dane są obciążone wielkością nagłówków poszczególnych warstw modelu OSI, to jest nagłówek TCP warstwy transportowej (20 bajtów)\cite{tcp_spec}, 
+    nagłówek IPv6 warstwy sieciowej (40 bajtów)\cite{ipv6_spec}, oraz nagłówek 802.11 warstwy łącza danych (przeważnie 24 bajty)\cite{ieee80211_spec}. Oczywiście
+    tych warstw nie da się uniknąć, i każdy inny protokół sieciowy także będzie je posiadał, więc nie ma sensu brać ich pod uwagę, warto jednak o nich wspomnieć
+    dla jasności. Wyjątkiem może być protokół MQTT, który operuje na UDP, ale nie zapewnia dostarczenia pakietów, więc nie powinno być wykorzystane w tym przypadku.
     
     \begin{figure}[H]
 	    \centering \includegraphics[width=16cm]{rysunki/osi_model.png} 
@@ -444,12 +531,12 @@ Wnioski [TODO]
 	    \label{rys:osi_model}
     \end{figure}
     
-    na  Taki format jest wygodny, ponieważ pozwala 
-    na obsługę wielu połączeń bez znajomości adresów IP kolejnych przeskoków za pomocą ID obwodów. pozostałe 509 bajtów natomiast jest wykorzystywane w różny sposób w
-    zależności od komendy, przy tworzeniu obwodu przenosząc wersję protokołu oraz kod uwierzytelniający wiadomość przy powrocie (MAC), destroy zostawiający pusty oraz 
-    w przypadku przekazywania wiadomość owinięta jest w 12 bajtowy nonce (Number Used Once) oraz 16 bajtowy tag, oraz poprzedzona 2 bajtami na długość. Dla każdej wiadomości
-    liczba bajtów jest dopełniana do 514 niezależnie od wykorzystanych, celem utrudnienia śledzenia pakietów. W przypadku 3 przeskoków zostawia to 409 bajtów na wiadomość,
-    i o 30 mniej z każdym kolejnym wykorzystanym przekaźnikiem ze względu na kolejne owicia wiadomości.
+    Opisany format pięciobajtowego nagłówka jest wygodny, ponieważ pozwala na następujące optymalizacje trasowania: dzięki powiązania konkretnych obwodów z ich ID,
+    przekaźnik jest w stanie obsłużyć wiele obwodów na jednym połączeniu TCP, a także nie musi podglądać i przycinać danych aby wyciągnąć z nich adres IP kolejnego
+    przeskoku. Zamiast tego konkretne ID są powiązane z konkretnymi połączeniami, a przekaźnik musi tylko podmienić ID w nagłówku na ID obwodu kolejnego przekaźnika.
+    Pozostałe 509 bajtów natomiast oferuje dużą elastyczność dla komórek sterujących obwodem. W zależności od komendy, bez problemu można tam umieścić wersję 
+    protokołu albo przeprowadzić wymianę kluczy. Dzięki temu że kolejne warstwy szyfrowania nie wymagają dołożenia materiału kryptograficznego takiego jak nonce,
+    jedyne ograniczenia w liczbie przeskoków to pamięć klienta oraz zdrowy rozsądek.  
 
     Protokół obsługuje następujące polecenia: 
 
@@ -466,9 +553,13 @@ Wnioski [TODO]
 
     \section{Źródło listy przekaźników}
 
-    Biblioteka wspiera kilka źródeł listy przekaźników. Można podać jej adres katalogu, można umieścić listę w NVS (Non-Volatile Storage) mikrokontrolera
-    albo można na surowo wrzucić JSON. Każde z rozwiązań wspiera stworzenie swojej własnej listy przekaźników, co pomaga z ograniczeniem jednoczesnych 
-    połączeń do jednego przekaźnika. Do obsługi plików JSON wykorzystana jest bibliotek ArduinoJSON\cite{json_spec}. W katalogu rejestrowana jest nazwa, IPv4
+    Biblioteka wspiera pobranie listy przekaźników z dowolnego katalogu. Na potrzeby tej pracy powstał uproszczony katalog, który zawiera także odbiorców wiadomości,
+    jak i nie ma żadnej autentykacji certyfikatami samego katalogu ani przekaźników. Zabezpieczenia takiego katalogu należy dostosować do własnych potrzeb, nie ma
+    też żadnego powodu aby stosować mój format katalogu, tak długo jak końcowo uzyska się adres, port oraz klucz publiczny przekaźników. Przygotowany przeze mnie
+    katalog przyjmuje połączenia TCP, tak jak reszta protokołu, co pozwala oszczędzić zasoby które pochłonąłby na przykład HTTPClient\cite{httpclient}. 
+    Najskuteczniejszym wykorzystaniem trasowania cebulowego jest stosowanie globalnej, publicznej sieci oraz katalogu przekaźników, ale jest to nierealistyczne w przypadku
+    pracy inżynierskiej, a taki format pozwala także na tworzenie prywatnych sieci lokalnych jak i globalnych. W przygotowanym przeze mnie katalogu dowolne 
+    urządzenie może zarejestrować swój klucz publiczny oraz rodzaj usługi (przekaźnik lub serwis), a port i adres IP są brane z samego połączenia z serwerem katalogu.
     pozyskane z połączenia, port oraz klucz publiczny X25519. Pomimo że ten algorytm generacji klucza nie wykorzystuje akceleracji sprzętowej, jest kilkukrotnie 
     szybszy niż te wykorzystujące akcelerację sprzętową (jak P-256)\cite{cryptobench}. Najlepiej byłoby korzystać z certyfikowanych list przekaźników, ale 
     gdy stosujemy własną chmarę mikrokontrolerów nie ma to dużego znaczenia tak długo jak ma się pewność że dostarczone dane są niezmodyfikowane.
@@ -585,7 +676,6 @@ Wnioski [TODO]
     \chapter{testy}
     
     \chapter{Podsumowanie}
-    %\input{tekst/podsumowanie}
 
     %koniec main
 
@@ -598,11 +688,11 @@ Wnioski [TODO]
     % Additional pages - comment out if not needed
     
     % Wykaz symboli i skrótów - patrz opis w tekście przykładowym
-    %\acronymslist
+    \acronymslist
     % Spis rysunków
-    %\listoffigures
+    \listoffigures
     % Spis tabel
-    %\listoftables
+    \listoftables
     % Załączniki (plik appendices.tex)
     %\easyappendices
 \end{document}
