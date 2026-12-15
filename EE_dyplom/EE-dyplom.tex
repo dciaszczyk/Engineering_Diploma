@@ -10,6 +10,7 @@
 
 \usepackage{float}
 \usepackage{booktabs}
+\usepackage{url}
 
 % thesis=[inz|mgr|bsc|msc]
 %  * inz - praca inżynierska
@@ -114,8 +115,8 @@ Conclusions [TODO]
     w tym warstwa komunikacyjna, często nie poświęcając jej należytej uwagi\cite{vuln_disclosure}. 
     Przeważnie stosują standardowe protokoły komunikacyjne, wykorzystanie których w większości sytuacji jest adekwatnym rozwiązaniem\cite{Survey_WOT}. 
     Jednak w przypadku urządzeń wbudowanych przesyłających szczególnie wrażliwe dane, poza standardowym szyfrowaniem przesyłanej wiadomości oferowanego na 
-    rzykład przez \gls{TLS}, pożądane może też być ukrycie z kim odbywa się sama komunikacja. Takie rozwiązanie zapewnia technika trasowania cebulowego 
-    (ang. Onion routing), z najbardziej znaną implementacją realizowaną przez protokoły sieci nakładkowej Tor\cite{tor_onion,ieee_dw_survey}. Sama technika trasowania 
+    rzykład przez \gls{TLS}, pożądane może też być ukrycie z kim odbywa się sama komunikacja. Takie rozwiązanie zapewnia technika trasowania cebulowego, 
+    z najbardziej znaną implementacją realizowaną przez protokoły sieci nakładkowej Tor\cite{tor_onion,ieee_dw_survey}. Sama technika trasowania 
     cebulowego wzięła nazwę ze względu na szyfrowanie przesyłanej wiadomości kilkukrotnie, w warstwach nałożonych jedna na drugą, co przypomina swoją budową cebulę. Aby 
     przesłać wiadomość tą techniką nadawca najpierw wybiera kilka przekaźników tworząc z nich obwód przez który wiadomość zostanie 
     przesłana. Następnie wiadomość jest szyfrowana tak, aby każdy kolejny przekaźnik mógł odszyfrować po jednej warstwie z danej wiadomości aż do przesłania odszyfrowanych 
@@ -131,12 +132,11 @@ Conclusions [TODO]
 
     Dla wiadomości zwrotnej można odwrócić kolejność, gdzie 
     z kolei przekaźniki szyfrują warstwa po warstwie całą wiadomość, tak aby tylko oryginalny nadawca mógł odszyfrować całą odpowiedź. Implementacja techniki 
-    trasowania cebulowego na urządzeniach o ograniczonych zasobach, takich jak mikrokontrolery, nie jest standardem\cite{iot_tor_usage}. 
-    Implementacje tej techniki na urządzeniach wbudowanych są rzadkie, 
-    oraz nieutrzymywane. Wynika to z niewielkiego obszaru gdzie poświęcenie zasobów mikrokontrolera w tym celu ma sens, obszaru jednak istniejącego. Mikrokontrolery z rodziny 
-    ESP32 stanowią idealny punkt startowy do wprowadzenia takiej implementacji dzięki ich wbudowanemu modułowi Wi-Fi oraz sprzętowych akceleratorów algorytmów 
-    \gls{AES}, \gls{SHA}, \gls{RSA} oraz \gls{ECC}\cite{esp32_datasheet}. Wykorzystanie urządzeń z rodziny ESP32 z trasowaniem cebulowym nie jest jednak 
-    dokładnie przebadane ani udokumentowane, a obciążenie które ta technika wprowadza nie zostało zmierzone. 
+    trasowania cebulowego na urządzeniach o ograniczonych zasobach, takich jak mikrokontrolery, nie jest standardem\cite{iot_tor_usage}, a takie implementacje 
+    są rzadkie oraz nieutrzymywane. Wynika to z niewielkiej liczby przypadków gdzie poświęcenie zasobów mikrokontrolera w tym celu ma sens, przypadków jednak istniejących. 
+    Mikrokontrolery z rodziny ESP32 stanowią idealny punkt startowy do wprowadzenia takiej implementacji dzięki ich wbudowanemu modułowi Wi-Fi oraz sprzętowych akceleratorów 
+    algorytmów \gls{AES}, \gls{SHA}, \gls{RSA} oraz \gls{ECC}\cite{s3_wroom_datasheet}. Wykorzystanie urządzeń z rodziny ESP32 z trasowaniem cebulowym nie jest jednak 
+    dokładnie przebadane ani udokumentowane, a obciążenie które ta technika wprowadza nie zostało dokładnie zmierzone. 
     
     Celem pracy jest zaprojektowanie, implementacja oraz analiza obciążenia techniki trasowania cebulowego z wykorzystaniem mikrokontrolera ESP32 jako klienta 
     oraz przekaźnika. Praca ma odpowiedzieć na pytanie, w jakich scenariuszach \gls{iot} takie rozwiązanie jest praktycznie wykonalne oraz sensowne, a w jakich 
@@ -158,7 +158,8 @@ Conclusions [TODO]
     zakłócenia generowane przez włączony moduł \gls{WiFi}, który i tak wykorzystujemy aby uzyskać połączenie z siecią. Entropią mierzy się losowość danej informacji.
     Prawdziwie losowe źródła entropii są ważne, ponieważ bez nich złamanie szyfrowania staje się banalne.
     Zaimplementowane rozwiązanie zostało porównane z różnymi konfiguracjami bardziej standardowych rozwiązań (biblioteka httpclient.h\cite{httpclient} zapewnia 
-    \gls{http} i \gls{https}, MQTT jest dostępne w bibliotece esp-mqtt\cite{esp_mqtt}, a CoAP w bibliotece CoAP-simple-library\cite{coap_lib}). 
+    \gls{http} i \gls{https}, MQTT jest dostępne w bibliotece esp-mqtt\cite{esp_mqtt}, a CoAP w bibliotece CoAP-simple-library\cite{coap_lib}). Końcowe testy całej sieci
+    zostały przeprowadzone z wykorzystaniem ESP32-C6-WROOM-1\cite{c6_datasheet}
     
     \section{Struktura pracy}
     \label{sec:struktura}
@@ -214,7 +215,7 @@ Conclusions [TODO]
     standard\cite{iot_tor_usage}. Implementations of this technique on embedded devices are rare and unmaintained. This results from the small area where 
     devoting microcontroller resources for this purpose makes sense, an area that nevertheless exists. Microcontrollers from the ESP32 family constitute an 
     ideal starting point for introducing such an implementation thanks to their built-in Wi-Fi module and hardware accelerators for \gls{AES}, \gls{SHA}, 
-    \gls{RSA}, and \gls{ECC} algorithms\cite{esp32_datasheet}. However, the use of ESP32 family devices with onion routing is not thoroughly researched or 
+    \gls{RSA}, and \gls{ECC} algorithms\cite{s3_wroom_datasheet}. However, the use of ESP32 family devices with onion routing is not thoroughly researched or 
     documented, and the overhead that this technique introduces has not been measured.
 
     The aim of the work is to design, implement, and analyze the overhead of the onion routing technique using the ESP32 microcontroller as a client and a 
@@ -290,6 +291,7 @@ Conclusions [TODO]
     WF-1. Zestawianie obwodu trasowania cebulowego.
     Implementacja musi umożliwiać wybór sekwencji przekaźników i stworzenie obwodu, przez który będą przekazywane wiadomości. Stworzenie obwodu obejmuje 
     ustalenie metody szyfrowania z każdym przekaźnikiem z osobna, sekwencyjnie korzystając z poprzednich przekaźników do komunikacji z następnymi.
+    Następujące WF są skrótem od wymagań funkcjonalnych.
 
     \begin{itemize}
 
@@ -321,7 +323,8 @@ Conclusions [TODO]
     \section{Wymagania niefunkcjonalne}
 
     Wymagania niefunkcjonalne określają jak dobrze system ma realizować swoje funkcje, czyli jakie są ograniczenia jakościowe i ilościowe. W przypadku implementacji na ESP32 
-    mają one charakter krytyczny, ponieważ to właśnie one decydują o dozwolonym zużyciu zasobów, oraz wymaganej prędkości przesyłu.
+    mają one charakter krytyczny, ponieważ to właśnie one decydują o dozwolonym zużyciu zasobów, oraz wymaganej prędkości przesyłu. Następujące WNF są skrótem od wymagań 
+    niefunkcjonalnych.
 
     WNF-1. Ograniczenia pamięciowe.
     Implementacja musi zajmować mniej niż połowę zasobów które byłyby dostępne w przypadku wykorzystania standardowych protokołów: Dla wykorzystywanej płytki całkowite zasoby
@@ -368,7 +371,7 @@ Conclusions [TODO]
 
     \begin{itemize}
     
-    \item ESP32 będzie pełniło jednocześnie rolę klienta oraz przekaźnika, co oznacza, że implementacja musi obsługiwać budowanie obwodów, warstwowe szyfrowanie, 
+    \item ESP32 będą pełnić jednocześnie role klienta oraz przekaźnika, co oznacza, że implementacja musi obsługiwać budowanie obwodów, warstwowe szyfrowanie, 
     przekazywanie wiadomości oraz zarządzanie ograniczoną liczbą równoczesnych obwodów po stronie przekaźnika.
 
     \item Pełna implementacja protokołu Tor w roli przekaźnika na ESP32 nie jest wykonalna ze względu na ograniczenia pamięciowe. Konieczne jest zaprojektowanie 
@@ -379,12 +382,13 @@ Conclusions [TODO]
     technicznych w rozdziale projektowym. Kluczowe znaczenie ma ograniczenie liczby równoczesnych obwodów, statyczne zarządzanie pamięcią oraz wykorzystanie sprzętowych 
     akceleratorów kryptograficznych.
 
-    \item Architektura rozwiązania powinna przewidywać tryb pracy dwurodzajowej - to samo urządzenie ESP32 może być skonfigurowane jako klient, przekaźnik lub węzeł 
-    pełniący obie funkcje równocześnie. Wpływa to bezpośrednio na projekt API, model współbieżności oraz sposób testowania wydajności i bezpieczeństwa w Rozdziale 6.
+    %\item Architektura rozwiązania powinna przewidywać tryb pracy dwurodzajowej - to samo urządzenie ESP32 może być skonfigurowane jako klient, przekaźnik lub węzeł 
+    %pełniący obie funkcje równocześnie. Wpływa to bezpośrednio na projekt API, model współbieżności oraz sposób testowania wydajności i bezpieczeństwa w Rozdziale 6.
     
     \end{itemize}
 
-    Przyjęte założenia i wynikające z nich decyzje projektowe zostaną rozwinięte w Rozdziale 3 (prototypy teoretyczne) oraz Rozdziale 4 (projekt rozwiązania), gdzie określona 
+    Przyjęte założenia i wynikające z nich decyzje projektowe zostaną rozwinięte w Rozdziale 3 (prototypy teoretyczne)\ref{ch:prototypy teoretyczne} oraz Rozdziale 4 (projekt 
+    rozwiązania)\ref{ch:projekt rozwiązania}, gdzie określona 
     zostanie konkretna architektura sieci testowej, API modułu trasowania i przekaźnika oraz metody realizacji trasowania cebulowego w pełnym zakresie.
 
     \chapter{prototypy teoretyczne}

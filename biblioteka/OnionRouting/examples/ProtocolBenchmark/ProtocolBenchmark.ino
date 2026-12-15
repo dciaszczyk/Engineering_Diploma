@@ -1,20 +1,14 @@
 // ProtocolBenchmark: porównanie OnionRouting z TCP, HTTP, HTTPS (TLS 1.2), MQTT i CoAP pod względem
 //   * czasu: zestawienie połączenia (setup) i RTT jednej wymiany "wyślij N bajtów, odbierz odpowiedź",
-//   * narzutu bajtów: ile bajtów idzie przez łącze klienta na jedną wymianę (wszystko ponad tekst jawny to narzut),
+//   * narzutu bajtów: ile bajtów idzie przez łącze klienta na jedną wymianę w porównaniu z długością przesyłanej informacji,
 //   * pamięci: sterta zajęta przez otwarte połączenie, szczyt sterty i szczyt stosu w trakcie całego pomiaru.
 //
 // Układ pomiaru: ten ESP32 jest klientem. Cel pozostałych protokołów to extras/python/bench_server.py (echo na portach 7001-7005).
-// Dla OnionRouting klientem jest ten sam kod co w OnionClient (skopiowany niżej z licznikami bajtów), a obwód
-// prowadzi przez prawdziwe relaye do prawdziwego OnionService (echo).
+// W przypadku implementowanego onion routing prowadzi przez  relaye do OnionService który daje echo przesyłanych bajtów.
 //
 // Jak liczone są bajty: licznikami na gnieździe (TCP/UDP) po stronie klienta, więc to bajty ładunku TCP/UDP,
-// czyli BEZ nagłówków IPv6 (40 B) i TCP (20 B) / UDP (8 B) w segmencie. TLS liczony jest na gnieździe pod warstwą TLS
-// (prawdziwe bajty na łączu, z rekordami i uzgadnianiem). Onion: każda komórka to 514 B w każdą stronę, niezależnie od
-// rozmiaru wiadomości (maks. 490 B danych w komórce, 482 B jawnego tekstu e2e).
-//
-// Uwaga o uczciwości porównania: HTTP/HTTPS mają tu minimalne nagłówki (typowy klient doda User-Agent, Accept itd.), MQTT to QoS 0,
-// CoAP to wiadomość CON z ACK z danymi, TLS bez weryfikacji certyfikatu, jeśli TLS_CA_PEM jest pusty (weryfikacja dodałaby
-// czas i pamięć). Opóźnienie Onion obejmuje 3 relaye i ich pętle (każda z delay(1)).
+// czyli bez nagłówków IPv6 (40 B) i TCP (20 B) / UDP (8 B) w segmencie. 
+
 #include <WiFi.h>
 #include <mbedtls/ssl.h>
 #include <mbedtls/x509_crt.h>

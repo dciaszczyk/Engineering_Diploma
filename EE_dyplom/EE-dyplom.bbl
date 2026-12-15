@@ -23,8 +23,8 @@
       \field{sortinit}{A}
       \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://docs.arduino.cc/software/ide/}{<https://docs.arduino.cc/software/ide/>}}
-      \field{note}{Data wykorzystania: 19.11.2026}
+      \field{howpublished}{\url{https://docs.arduino.cc/software/ide/}}
+      \field{note}{Dostęp uzyskano: 19.11.2026}
       \field{title}{Arduino IDE docs}
     \endentry
     \entry{soax_iot_count}{article}{}{}
@@ -49,7 +49,7 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{SOAX}
       \field{month}{8}
-      \field{note}{\href{https://soax.com/research/internet-of-things-growth}{<https://soax.com/research/internet-of-things-growth>}, data wykorzystania 11.11.2026}
+      \field{note}{\url{https://soax.com/research/internet-of-things-growth}, dostęp uzyskano 11.11.2026}
       \field{title}{How many devices are connected to the IoT?}
       \field{year}{2025}
     \endentry
@@ -71,8 +71,8 @@
       \field{sortinithash}{4d103a86280481745c9c897c925753c0}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://futuretimeline.net/data-trends/pdfs/cisco-2017-2022.pdf}{<https://futuretimeline.net/data-trends/pdfs/cisco-2017-2022.pdf>}}
-      \field{note}{Data wykorzystania: 11.11.2026}
+      \field{howpublished}{\url{https://futuretimeline.net/data-trends/pdfs/cisco-2017-2022.pdf}}
+      \field{note}{Dostęp uzyskano: 11.11.2026}
       \field{title}{Cisco Visual Networking Index: Forecast and Trends, 2017–2022}
       \field{year}{2019}
     \endentry
@@ -94,32 +94,32 @@
       \field{sortinithash}{4d103a86280481745c9c897c925753c0}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/}{<https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/>}}
-      \field{note}{Data wykorzystania: 18.11.2026}
+      \field{howpublished}{\url{https://www.cloudflare.com/en-gb/learning/ssl/why-is-http-not-secure/}}
+      \field{note}{Dostęp uzyskano: 18.11.2026}
       \field{title}{HTTP vs. HTTPS: What are the differences?}
     \endentry
     \entry{coap_lib}{misc}{}{}
       \field{sortinit}{C}
       \field{sortinithash}{4d103a86280481745c9c897c925753c0}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://github.com/hirotakaster/CoAP-simple-library}{<https://github.com/hirotakaster/CoAP-simple-library>}}
-      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{howpublished}{\url{https://github.com/hirotakaster/CoAP-simple-library}}
+      \field{note}{Dostęp uzyskano: 10.12.2026}
       \field{title}{CoAP library}
     \endentry
     \entry{cryptobench}{misc}{}{}
       \field{sortinit}{C}
       \field{sortinithash}{4d103a86280481745c9c897c925753c0}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://www.oryx-embedded.com/benchmark/espressif/crypto-esp32-s3.html}{<https://www.oryx-embedded.com/benchmark/espressif/crypto-esp32-s3.html>}}
-      \field{note}{Data wykorzystania: 26.11.2026}
+      \field{howpublished}{\url{https://www.oryx-embedded.com/benchmark/espressif/crypto-esp32-s3.html}}
+      \field{note}{Dostęp uzyskano: 26.11.2026}
       \field{title}{Crypto Benchmark on ESP32-S3 MCU}
     \endentry
     \entry{vuln_disclosure}{misc}{}{}
       \field{sortinit}{C}
       \field{sortinithash}{4d103a86280481745c9c897c925753c0}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://www.sentinelone.com/vulnerability-database/cve-2024-32384/}{<https://www.sentinelone.com/vulnerability-database/cve-2024-32384/>}}
-      \field{note}{Data wykorzystania: 11.11.2026}
+      \field{howpublished}{\url{https://www.sentinelone.com/vulnerability-database/cve-2024-32384/}}
+      \field{note}{Dostęp uzyskano : 11.11.2026}
       \field{title}{CVE-2024-32384: Kerlink Gateway Information Disclosure}
       \field{year}{2026}
     \endentry
@@ -161,41 +161,36 @@
       \field{labeltitlesource}{title}
       \field{booktitle}{13th USENIX Security Symposium (USENIX Security 04)}
       \field{month}{8}
-      \field{note}{Data wykorzystania: 11.11.2026}
+      \field{note}{\url{https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router}, dostęp uzyskano: 11.11.2026}
       \field{title}{Tor: The {Second-Generation} Onion Router}
       \field{year}{2004}
-      \verb{urlraw}
-      \verb https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router
-      \endverb
-      \verb{url}
-      \verb https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router
-      \endverb
     \endentry
     \entry{wireshark}{misc}{}{}
       \field{sortinit}{D}
       \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://wiki.wireshark.org/}{https://wiki.wireshark.org/}}
-      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{howpublished}{\url{https://wiki.wireshark.org/}}
+      \field{note}{Dostęp uzyskano: 10.12.2026}
       \field{title}{Dokumentacja Wireshark}
     \endentry
     \entry{esp_mqtt}{misc}{}{}
       \field{sortinit}{e}
       \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://docs.espressif.com/projects/esp-mqtt/en/latest/esp32/}{<https://docs.espressif.com/projects/esp-mqtt/en/latest/esp32/>}}
-      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{howpublished}{\url{https://docs.espressif.com/projects/esp-mqtt/en/latest/esp32/}}
+      \field{note}{Dostęp uzyskano: 10.12.2026}
       \field{title}{esp-mqtt library}
     \endentry
-    \entry{esp32_datasheet}{manual}{}{}
+    \entry{c6_datasheet}{manual}{}{}
       \list{organization}{1}{%
         {ESPRESSIF Systems}%
       }
       \field{sortinit}{E}
       \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
       \field{labeltitlesource}{title}
-      \field{note}{Data wykorzystania: 11.11.2026}
-      \field{title}{ESP32 Series Datasheet Version 5.3}
+      \field{edition}{Version 1.6}
+      \field{note}{\url{https://documentation.espressif.com/esp32-c6_datasheet_en.pdf}, Dostęp uzyskano: 15.12.2026}
+      \field{title}{ESP32-C6 Series Datasheet}
     \endentry
     \entry{s3_wroom_datasheet}{manual}{}{}
       \list{organization}{1}{%
@@ -204,8 +199,9 @@
       \field{sortinit}{E}
       \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
       \field{labeltitlesource}{title}
-      \field{note}{\href{https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html}{<https://documentation.espressif.com/esp32-s3-wroom-1\_wroom-1u\_datasheet\_en.html>, Data wykorzystania: 11.11.2026}}
-      \field{title}{ESP32-S3-WROOM-1 ESP32-S3-WROOM-1U Datasheet Version 1.8}
+      \field{edition}{Version 1.8}
+      \field{note}{\url{https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.html}, Dostęp uzyskano: 11.11.2026}
+      \field{title}{ESP32-S3-WROOM-1 ESP32-S3-WROOM-1U Datasheet}
     \endentry
     \entry{iot_tor_usage}{inproceedings}{}{}
       \name{author}{6}{}{%
@@ -253,7 +249,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2019 IEEE 27th International Conference on Network Protocols (ICNP)}
-      \field{note}{Data wykorzystania: 11.11.2026}
+      \field{note}{Dostęp uzyskano: 11.11.2026}
       \field{title}{Tailoring Onion Routing to the Internet of Things: Security and Privacy in Untrusted Environments}
       \field{year}{2019}
       \field{pages}{1\bibrangedash 12}
@@ -267,68 +263,63 @@
       \field{sortinit}{H}
       \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://github.com/amcewen/HttpClient}{<https://github.com/amcewen/HttpClient>}}
-      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{howpublished}{\url{https://github.com/amcewen/HttpClient}}
+      \field{note}{Dostęp uzyskano: 10.12.2026}
       \field{title}{HTTPClient library}
     \endentry
     \entry{ieee80211_spec}{misc}{}{}
       \field{sortinit}{I}
       \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://standards.ieee.org/standard/802_11-2024.html}{<https://standards.ieee.org/standard/802\_11-2024.html>}}
-      \field{note}{Data wykorzystania: 09.12.2026}
+      \field{howpublished}{\url{https://standards.ieee.org/standard/802_11-2024.html}}
+      \field{note}{Dostęp uzyskano: 09.12.2026}
       \field{title}{IEEE 802.11-2020 - IEEE Standard for Information Technology--Telecommunications and information exchange between systems Local and metropolitan area networks--Specific requirements Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications}
     \endentry
     \entry{ipv6_spec}{misc}{}{}
       \field{sortinit}{I}
       \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://www.rfc-editor.org/info/rfc8200/}{<https://www.rfc-editor.org/rfc/rfc8200>}}
-      \field{note}{Data wykorzystania: 09.12.2026}
+      \field{howpublished}{\url{https://www.rfc-editor.org/info/rfc8200/}}
+      \field{note}{Dostęp uzyskano: 09.12.2026}
       \field{title}{Internet Protocol, Version 6 (IPv6) Specification}
     \endentry
     \entry{aes_lib}{misc}{}{}
       \field{sortinit}{m}
       \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h}{<https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h>}}
-      \field{note}{Data wykorzystania: 25.11.2026}
+      \field{howpublished}{\url{https://github.com/wolfeidau/mbedtls/blob/master/mbedtls/aes.h}}
+      \field{note}{Dostęp uzyskano: 25.11.2026}
       \field{title}{mbedtls/aes.h}
     \endentry
     \entry{osi_model}{misc}{}{}
       \field{sortinit}{O}
       \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
       \field{labeltitlesource}{title}
-      \field{note}{Data wykorzystania: 09.12.2026}
+      \field{howpublished}{\url{https://commons.wikimedia.org/wiki/File:Kapsu\%C5\%82kowanie\_danych\_wg_modelu\_odniesienia\_OSI.svg}}
+      \field{note}{Dostęp uzyskano: 09.12.2026}
       \field{title}{OSI Model}
-      \verb{urlraw}
-      \verb https://commons.wikimedia.org/wiki/File:Kapsu%C5%82kowanie_danych_wg_modelu_odniesienia_OSI.svg
-      \endverb
-      \verb{url}
-      \verb https://commons.wikimedia.org/wiki/File:Kapsu%C5%82kowanie_danych_wg_modelu_odniesienia_OSI.svg
-      \endverb
     \endentry
     \entry{circuit_basic}{misc}{}{}
       \field{sortinit}{P}
       \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://www.researchgate.net/figure/Operation-of-an-Onion-Router-Network_fig3_221521557}{<https://www.researchgate.net/figure/Operation-of-an-Onion-Router-Network\_fig3\_221521557>}}
-      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{howpublished}{\url{https://www.researchgate.net/figure/Operation-of-an-Onion-Router-Network_fig3_221521557}}
+      \field{note}{Dostęp uzyskano: 10.12.2026}
       \field{title}{Powstawanie obwodu techniką trasowania cebulowego}
     \endentry
     \entry{relay_requirement}{misc}{}{}
       \field{sortinit}{R}
       \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://community.torproject.org/relay/relays-requirements/}{<https://community.torproject.org/relay/relays-requirements/>}}
-      \field{note}{Data wykorzystania: 12.11.2026}
+      \field{howpublished}{\url{https://community.torproject.org/relay/relays-requirements/}}
+      \field{note}{Dostęp uzyskano: 12.11.2026}
       \field{title}{Relay Operations: Relay Requirements}
     \endentry
     \entry{github}{misc}{}{}
       \field{sortinit}{R}
       \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://github.com/dciaszczyk/Engineering_Diploma}{<https://github.com/dciaszczyk/Engineering\_Diploma>}}
+      \field{howpublished}{\url{https://github.com/dciaszczyk/Engineering_Diploma}}
       \field{title}{Repozytorium tego projektu dyplomowego}
     \endentry
     \entry{ieee_dw_survey}{article}{}{}
@@ -362,7 +353,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Access}
-      \field{note}{Data wykorzystania: 11.11.2026}
+      \field{note}{Dostęp uzyskano: 11.11.2026}
       \field{title}{The Anonymity of the Dark Web: A Survey}
       \field{volume}{10}
       \field{year}{2022}
@@ -414,7 +405,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Access}
-      \field{note}{Data wykorzystania: 11.11.2026}
+      \field{note}{Dostęp uzyskano: 11.11.2026}
       \field{title}{A Survey on the Web of Things}
       \field{volume}{10}
       \field{year}{2022}
@@ -433,23 +424,23 @@
       \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{labeltitlesource}{title}
       \field{edition}{commit SHA = 5ae6ee90c2753efb90d277aaa28bca59aaba0250}
-      \field{note}{\href{https://spec.torproject.org/}{<https://spec.torproject.org/>, Data wykorzystania: 11.11.2026}}
+      \field{note}{\url{https://spec.torproject.org/}, Dostęp uzyskano: 11.11.2026}
       \field{title}{Tor Specifications}
     \endentry
     \entry{tcp_spec}{misc}{}{}
       \field{sortinit}{T}
       \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://www.rfc-editor.org/info/rfc9293/}{<https://www.rfc-editor.org/rfc/rfc9293>}}
-      \field{note}{Data wykorzystania: 09.12.2026}
+      \field{howpublished}{\url{https://www.rfc-editor.org/info/rfc9293/}}
+      \field{note}{Dostęp uzyskano: 09.12.2026}
       \field{title}{Transmission Control Protocol (TCP)}
     \endentry
     \entry{wifilib}{misc}{}{}
       \field{sortinit}{W}
       \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\href{https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/src/WiFi.h}{<https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/src/WiFi.h>}}
-      \field{note}{Data wykorzystania: 10.12.2026}
+      \field{howpublished}{\url{https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/src/WiFi.h}}
+      \field{note}{Dostęp uzyskano: 10.12.2026}
       \field{title}{WiFi library}
     \endentry
   \enddatalist
