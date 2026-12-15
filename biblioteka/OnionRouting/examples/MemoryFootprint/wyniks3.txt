@@ -1,0 +1,39 @@
+=== MemoryFootprint ===
+układ: ESP32-S3, CPU 240 MHz | program: 975792 B z 2286512 B | sterta całkowita 356152 B
+sterta: wolne=315388 (zajęte już przy starcie: 40764 B) największy blok=258036 min od startu=310120
+rozmiary obiektów (sizeof): ClientCircuit=1416 RelayHop=176 E2eSession=440 CellRx=520 DataRecordBuf=500 Tcp=4
+kolumny: stos | szczyt sterty (chwilowo) | wolne po operacji | zmiana (+ zajęte, - zwolnione)
+
+--- kontrola próbnika (oczekiwane: 0/0; szczyt ok. 1000, zmiana 0; szczyt ok. 1000, +ok. 1000) ---
+kontrola: pusta operacja                 stos   824 B | szczyt sterty      0 B | wolne po  295132 B | zmiana: bez zmian
+kontrola: malloc 1000 B i free           stos   792 B | szczyt sterty      0 B | wolne po  295132 B | zmiana: bez zmian
+kontrola: malloc 1000 B bez free         stos   776 B | szczyt sterty   1028 B | wolne po  294104 B | zmiana: +1028 B zajęte
+UWAGA: próbnik nie widzi krótkiej alokacji 1000 B
+
+--- kryptografia ---
+generateKeypair (X25519)                 stos  1940 B | szczyt sterty      0 B | wolne po  295132 B | zmiana: bez zmian
+dh (X25519)                              stos  1684 B | szczyt sterty      0 B | wolne po  295132 B | zmiana: bez zmian
+handshake jednego hopa (klient + relay)  stos  2712 B | szczyt sterty      0 B | wolne po  295132 B | zmiana: bez zmian
+new ClientCircuit (8 hopów)             stos  1064 B | szczyt sterty   1508 B | wolne po  293624 B | zmiana: +1508 B zajęte  (sizeof 1416 B + narzut alokatora 92 B)
+new RelayHop                             stos   808 B | szczyt sterty    196 B | wolne po  293428 B | zmiana: +196 B zajęte  (sizeof 176 B + narzut alokatora 20 B)
+new E2eSession                           stos   808 B | szczyt sterty    468 B | wolne po  292960 B | zmiana: +468 B zajęte  (sizeof 440 B + narzut alokatora 28 B)
+100 komórek przez obwód                stos  3320 B | szczyt sterty    648 B | wolne po  292508 B | zmiana: +452 B zajęte
+    (seal, fromClient, originate, open; zmiana > 0 = stan zaalokowany w ClientCircuit / RelayHop)
+e2e: wymiana kluczy + 20 wiad. po 200 B  stos  3144 B | szczyt sterty   1216 B | wolne po  292508 B | zmiana: bez zmian
+
+--- WiFi i gniazda ---
+WiFi + IPv6: połączono | szczyt sterty przy łączeniu 61496 B | zajmuje trwale 60520 B | wolne po: 251400 B
+lwIP: otwarcie gniazda nasłuchującego  stos  1184 B | szczyt sterty    520 B | wolne po  233608 B | zmiana: +520 B zajęte
+lwIP: 3 połączenia pętli zwrotnej (6 gniazd) stos  1488 B | szczyt sterty   3180 B | wolne po  230608 B | zmiana: +3180 B zajęte
+    ok. 530 B trwale na jedno gniazdo (sizeof(Tcp) to tylko 4 B, reszta to bufory i PCB lwIP)
+lwIP: zamknięcie ich (czekam 500 ms)    stos  1568 B | szczyt sterty    504 B | wolne po  233100 B | zmiana: -2308 B zwolnione
+    (część gniazd może jeszcze siedzieć w TIME_WAIT i zwolni się dopiero po ok. 60 s)
+
+czekam 65 s na zwolnienie gniazd w TIME_WAIT...
+po 65 s: wolne=250588 B (od zamknięcia zwolniło się dodatkowo 17488 B)
+
+--- podsumowanie ---
+sterta całkowita:                  356152 B
+zajęte przy starcie (przed testami): 40764 B
+wolne na końcu:                    250588 B (po testach zajęte trwale: 64800 B względem startu)
+szczyt zajęcia w testach:          85148 B ponad stan startowy (wlicza stos zadania pomiarowego 16 KB, próbnik ok. 2,5 KB i szczyt WiFi)
