@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Serwer echo dla examples/ProtocolBenchmark: TCP, HTTP/1.1, HTTPS (TLS), MQTT 3.1.1 (mini-broker) i CoAP (UDP).
+"""Serwer echo dla ProtocolBenchmark: TCP, HTTP/1.1, HTTPS (TLS), MQTT 3.1.1 (mini-broker) i CoAP (UDP).
 
 Uruchomienie:  python3 bench_server.py [--host ::] [--cert bench_cert.pem --key bench_key.pem]
 Porty: 7001 TCP, 7002 HTTP, 7003 HTTPS, 7004 MQTT, 7005 CoAP (UDP). Nasłuch na [::] (IPv6, zwykle też IPv4).
 
-HTTPS: przy pierwszym uruchomieniu serwer generuje samopodpisany certyfikat ECDSA P-256 (CN=onion-bench) poleceniem
-`openssl` i wypisuje go. Wklej go do TLS_CA_PEM w sketchu, jeśli chcesz zmierzyć TLS z weryfikacją certyfikatu.
+HTTPS: przy pierwszym uruchomieniu serwer generuje samopodpisany certyfikat ECDSA P-256 poleceniem `openssl`
+(wymaga zainstalowanego openssl). Sketch nie weryfikuje certyfikatu.
 Protokoły są celowo minimalne (odpowiedzi bez nagłówków Date/Server itd.), żeby porównanie narzutu dotyczyło samego protokołu.
 """
 import argparse
@@ -138,7 +138,6 @@ def ensure_cert(cert, key):
         subprocess.run(["openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes",
                         "-keyout", key, "-out", cert, "-days", "30", "-subj", "/CN=onion-bench",
                         "-addext", "subjectAltName=DNS:onion-bench"], check=True, capture_output=True)
-    return open(cert).read()
 
 
 async def main():
@@ -148,7 +147,7 @@ async def main():
     ap.add_argument("--key", default="bench_key.pem")
     args = ap.parse_args()
 
-    pem = ensure_cert(args.cert, args.key)
+    ensure_cert(args.cert, args.key)
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(args.cert, args.key)
@@ -162,7 +161,6 @@ async def main():
     ]
     await loop.create_datagram_endpoint(CoapServer, local_addr=(args.host, 7005))
     print("nasłuch: TCP 7001, HTTP 7002, HTTPS 7003, MQTT 7004, CoAP/UDP 7005 na", args.host)
-    print("certyfikat HTTPS (do TLS_CA_PEM w sketchu, opcjonalnie):\n" + pem)
     await asyncio.gather(*(s.serve_forever() for s in servers))
 
 
