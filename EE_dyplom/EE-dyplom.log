@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.25)  15 DEC 2026 23:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.25)  16 DEC 2026 06:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1596,12 +1596,12 @@ e
 ))
 \c@lstlisting=\count555
 Package babel Info: Main language set to 'polish'.
-<gfx/HeadeePL.png, id=163, 2015.53pt x 320.19624pt>
+<gfx/HeadeePL.png, id=232, 2015.53pt x 320.19624pt>
 File: gfx/HeadeePL.png Graphic file (type png)
 <use gfx/HeadeePL.png>
 Package pdftex.def Info: gfx/HeadeePL.png  used on input line 108.
 (pdftex.def)             Requested size: 455.24411pt x 72.31953pt.
-<gfx/inzhead.png, id=165, 1392.20125pt x 303.1325pt>
+<gfx/inzhead.png, id=234, 1392.20125pt x 303.1325pt>
 File: gfx/inzhead.png Graphic file (type png)
 <use gfx/inzhead.png>
 Package pdftex.def Info: gfx/inzhead.png  used on input line 108.
@@ -1666,12 +1666,6 @@ LaTeX Font Info:    Trying to load font information for U+esint on input line 5
 
 (c:/texlive/2026/texmf-dist/tex/latex/esint/uesint.fd
 File: uesint.fd 
-)
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-8.
-
-(c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [7
 
 ])
@@ -1680,7 +1674,7 @@ File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 
  [8]
 Rozdzia\l  1.
-<rysunki/trasowanie.png, id=280, 1095.3422pt x 447.92343pt>
+<rysunki/trasowanie.png, id=382, 1095.3422pt x 447.92343pt>
 File: rysunki/trasowanie.png Graphic file (type png)
 <use rysunki/trasowanie.png>
 Package pdftex.def Info: rysunki/trasowanie.png  used on input line 127.
@@ -1720,7 +1714,7 @@ Rozdzia\l  3.
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\gls' on input line 399.
 
-<rysunki/tracert.png, id=386, 410.2828pt x 203.25937pt>
+<rysunki/tracert.png, id=488, 410.2828pt x 203.25937pt>
 File: rysunki/tracert.png Graphic file (type png)
 <use rysunki/tracert.png>
 Package pdftex.def Info: rysunki/tracert.png  used on input line 409.
@@ -1728,12 +1722,12 @@ Package pdftex.def Info: rysunki/tracert.png  used on input line 409.
 [21
 
 ]
-<rysunki/http_schema.png, id=393, 649.67719pt x 301.8778pt>
+<rysunki/http_schema.png, id=495, 649.67719pt x 301.8778pt>
 File: rysunki/http_schema.png Graphic file (type png)
 <use rysunki/http_schema.png>
 Package pdftex.def Info: rysunki/http_schema.png  used on input line 417.
 (pdftex.def)             Requested size: 455.24408pt x 211.53873pt.
-<rysunki/direct_http.png, id=396, 721.94719pt x 217.5628pt>
+<rysunki/direct_http.png, id=498, 721.94719pt x 217.5628pt>
 File: rysunki/direct_http.png Graphic file (type png)
 <use rysunki/direct_http.png>
 Package pdftex.def Info: rysunki/direct_http.png  used on input line 428.
@@ -1745,7 +1739,12 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 441.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 441.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
+45.
 
+(c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 Underfull \hbox (badness 10000) in paragraph at lines 446--447
 []|\T1/lmtt/m/n/10 8000 > 61924 [PSH, ACK] Seq=1
  []
@@ -1775,25 +1774,25 @@ Overfull \hbox (67.43909pt too wide) in paragraph at lines 441--452
  [][] 
  []
 
-<rysunki/unencrypted_dump1.png, id=405, 716.6775pt x 167.12437pt>
+<rysunki/unencrypted_dump1.png, id=507, 716.6775pt x 167.12437pt>
 File: rysunki/unencrypted_dump1.png Graphic file (type png)
 <use rysunki/unencrypted_dump1.png>
 Package pdftex.def Info: rysunki/unencrypted_dump1.png  used on input line 466.
 
 (pdftex.def)             Requested size: 455.24411pt x 106.16103pt.
-<rysunki/unencrypted_dump2.png, id=406, 695.59875pt x 208.52907pt>
+<rysunki/unencrypted_dump2.png, id=508, 695.59875pt x 208.52907pt>
 File: rysunki/unencrypted_dump2.png Graphic file (type png)
 <use rysunki/unencrypted_dump2.png>
 Package pdftex.def Info: rysunki/unencrypted_dump2.png  used on input line 472.
 
 (pdftex.def)             Requested size: 455.24411pt x 136.47458pt.
 [23 <./rysunki/direct_http.png>]
-<rysunki/relay2_cipher.png, id=413, 708.39656pt x 55.70813pt>
+<rysunki/relay2_cipher.png, id=516, 708.39656pt x 55.70813pt>
 File: rysunki/relay2_cipher.png Graphic file (type png)
 <use rysunki/relay2_cipher.png>
 Package pdftex.def Info: rysunki/relay2_cipher.png  used on input line 492.
 (pdftex.def)             Requested size: 455.24411pt x 35.80096pt.
-<rysunki/final_cipher.png, id=414, 322.20375pt x 41.4047pt>
+<rysunki/final_cipher.png, id=517, 322.20375pt x 41.4047pt>
 File: rysunki/final_cipher.png Graphic file (type png)
 <use rysunki/final_cipher.png>
 Package pdftex.def Info: rysunki/final_cipher.png  used on input line 498.
@@ -1804,140 +1803,144 @@ Package pdftex.def Info: rysunki/final_cipher.png  used on input line 498.
 ]
 Rozdzia\l  4.
 [27]
-<rysunki/osi_model.png, id=442, 1882.3926pt x 774.0117pt>
+<rysunki/osi_model.png, id=545, 1882.3926pt x 774.0117pt>
 File: rysunki/osi_model.png Graphic file (type png)
 <use rysunki/osi_model.png>
 Package pdftex.def Info: rysunki/osi_model.png  used on input line 538.
 (pdftex.def)             Requested size: 455.24408pt x 187.18385pt.
  [28 <./rysunki/osi_model.png>]
-<rysunki/circuit.png, id=453, 619.31375pt x 383.4325pt>
+<rysunki/circuit.png, id=556, 619.31375pt x 383.4325pt>
 File: rysunki/circuit.png Graphic file (type png)
 <use rysunki/circuit.png>
 Package pdftex.def Info: rysunki/circuit.png  used on input line 595.
 (pdftex.def)             Requested size: 455.24408pt x 281.86339pt.
  [29{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}] [30 <./rysunki/c
-ircuit.png>] [31] [32
+ircuit.png>] [31] [32]
+Rozdzia\l  5.
+
+Overfull \hbox (44.8957pt too wide) in paragraph at lines 677--677
+[]    \T1/lmtt/m/n/10.95 src/        OnionProtocol.h   staªe protokoªu (format 
+komórki, polecenia, rozmiary)[] 
+ []
+
+
+Overfull \hbox (16.15204pt too wide) in paragraph at lines 677--677
+[]                \T1/lmtt/m/n/10.95 OnionNet.h        cienka warstwa TCP/IPv6 
+na lwIP (dla przykªadów)[] 
+ []
+
+
+Overfull \hbox (79.3881pt too wide) in paragraph at lines 677--677
+[]                \T1/lmtt/m/n/10.95 OnionDirectory.h  klej do katalogu: wybór 
+±cie»ki, heartbeat (dla przykªadów)[] 
+ []
+
+
+Overfull \hbox (39.14697pt too wide) in paragraph at lines 677--677
+[]    \T1/lmtt/m/n/10.95 extras/python/   onion_crypto_ref.py (implementacja re
+ferencyjna), bench_server.py[] 
+ []
+
+[33
 
 ]
-Rozdzia\l  5.
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 647.
-
-Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 647.
-
-[33{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}]
-Overfull \hbox (24.30847pt too wide) in paragraph at lines 680--682
-[]\T1/lmss/bx/n/10.95 API\T1/lmss/m/n/10.95 : \T1/lmtt/m/n/10.95 randomBytes()\
-T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 randomBelow()\T1/lmss/m/n/10.95 , \T1/lm
-tt/m/n/10.95 rngSource()\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 rngSourceName()
-\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 setEntropySource()\T1/lmss/m/n/10.95 ,
+Overfull \hbox (1.02747pt too wide) in paragraph at lines 688--693
+\T1/lmss/m/n/10.95 Najwa»niejsz¡ de-cy-zj¡ struk-tu-raln¡ jest od-dzie-le-nie k
+ryp-to-gra-fii od trans-portu. Klasy \T1/lmtt/m/n/10.95 ClientCircuit\T1/lmss/m
+/n/10.95 ,
  []
 
-
-Overfull \hbox (13.37622pt too wide) in paragraph at lines 699--701
-[]\T1/lmss/bx/n/10.95 Rozmiary kryp-to-gra-ficzne\T1/lmss/m/n/10.95 : \T1/lmtt/
-m/n/10.95 NONCE_SIZE=12\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 TAG_SIZE=16\T1/l
-mss/m/n/10.95 , \T1/lmtt/m/n/10.95 LAYER_OVERHEAD=28 \T1/lmss/m/n/10.95 (nonce+
-tag),
- []
-
-
-Underfull \hbox (badness 2334) in paragraph at lines 699--701
-\T1/lmtt/m/n/10.95 KEY_SIZE=32\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 PUB_SIZE=
-32\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 HMAC_SIZE=32\T1/lmss/m/n/10.95 ; \T1/
-lmtt/m/n/10.95 DIR_FORWARD\T1/lmss/m/n/10.95 /\T1/lmtt/m/n/10.95 DIR_BACKWARD \
-T1/lmss/m/n/10.95 jako AAD
- []
-
-
-Overfull \hbox (5.62222pt too wide) in paragraph at lines 701--702
-[]\T1/lmss/bx/n/10.95 Schemat warstw\T1/lmss/m/n/10.95 : \T1/lmtt/m/n/10.95 lay
-erSize(d) = 509 - 28*d\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 terminalSize(hops
-) = 509 - 28*hops\T1/lmss/m/n/10.95 .
- []
-
-
-Underfull \hbox (badness 5711) in paragraph at lines 702--704
-[]\T1/lmss/bx/n/10.95 Polecenia ter-mi-nalne\T1/lmss/m/n/10.95 : \T1/lmtt/m/n/1
-0.95 T_EXTEND\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 T_EXTENDED\T1/lmss/m/n/10.
-95 , \T1/lmtt/m/n/10.95 T_DATA\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 T_DATA_RE
-PLY\T1/lmss/m/n/10.95 ; na-gªówki
- []
-
-
-Overfull \hbox (86.07094pt too wide) in paragraph at lines 702--704
-\T1/lmtt/m/n/10.95 DATA_HEADER_SIZE=9\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 RE
-PLY_HEADER_SIZE=16\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 EXTEND_BODY_SIZE=40\T
-1/lmss/m/n/10.95 ; sta-tusy \T1/lmtt/m/n/10.95 STATUS_OK\T1/lmss/m/n/10.95 /\T1
-/lmtt/m/n/10.95 STATUS_FAILED\T1/lmss/m/n/10.95 . 
- []
-
-[34]
-Underfull \hbox (badness 1168) in paragraph at lines 708--710
-[]\T1/lmss/bx/n/10.95 Wynik wy-syªki\T1/lmss/m/n/10.95 : \T1/lmtt/m/n/10.95 Sen
-dStatus \T1/lmss/m/n/10.95 = \T1/lmtt/m/n/10.95 Delivered\T1/lmss/m/n/10.95 , \
-T1/lmtt/m/n/10.95 Sent\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.95 ExitFailed\T1/lms
-s/m/n/10.95 , \T1/lmtt/m/n/10.95 NoCircuit\T1/lmss/m/n/10.95 , \T1/lmtt/m/n/10.
-95 NoAck\T1/lmss/m/n/10.95 ,
- []
-
-[35] [36
+[34{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}] [35] [36]
+[37] [38] [39] [40
 
 ]
 Rozdzia\l  6.
-[37] [38
+
+Overfull \hbox (73.99121pt too wide) in paragraph at lines 853--861
+ [][] 
+ []
+
+[41]
+Underfull \hbox (badness 1048) in paragraph at lines 896--899
+[]\T1/lmtt/m/n/10.95 ProtocolBenchmark \T1/lmss/m/n/10.95 ze-sta-wia po-ª¡-cze-
+nia stan-dar-do-wymi pro-to-ko-ªami ([]HTTP, HTTPS,
+ []
+
+
+Overfull \hbox (142.30849pt too wide) in paragraph at lines 912--922
+ [][] 
+ []
+
+[42]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 933.
+
+Overfull \hbox (299.74716pt too wide) in paragraph at lines 933--944
+ [][] 
+ []
+
+
+Overfull \hbox (81.84729pt too wide) in paragraph at lines 951--961
+ [][] 
+ []
+
+[43] [44]
+Overfull \hbox (56.06906pt too wide) in paragraph at lines 998--1009
+ [][] 
+ []
+
+[45] [46
 
 ]
 Rozdzia\l  7.
-[39] [40
+[47] [48
 
 ]
-Underfull \hbox (badness 1168) in paragraph at lines 744--744
+Underfull \hbox (badness 1168) in paragraph at lines 1025--1025
 []\T1/lmss/m/n/10.95 Cisco, \T1/lmss/m/sl/10.95 Ci-sco Vi-sual Ne-twor-king In-
 dex: Fo-re-cast and Trends, 2017^^U2022\T1/lmss/m/n/10.95 , [][]$\T1/lmtt/m/n/1
 0.95 https : / /
  []
 
 
-Underfull \hbox (badness 4595) in paragraph at lines 744--744
+Underfull \hbox (badness 4595) in paragraph at lines 1025--1025
 []\T1/lmss/m/sl/10.95 ESP32-S3-WROOM-1 ESP32-S3-WROOM-1U Da-ta-sheet\T1/lmss/m/
 n/10.95 , Ver-sion 1.8, [][]$\T1/lmtt/m/n/10.95 https : / /
  []
 
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 74
-4.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 10
+25.
 (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 
 LaTeX Font Warning: Font shape `T1/lmss/m/sc' in size <10.95> not available
-(Font)              Font shape `T1/lmr/m/sc' tried instead on input line 744.
+(Font)              Font shape `T1/lmr/m/sc' tried instead on input line 1025.
 
-[41
+[49
 
 ]
-Underfull \hbox (badness 1275) in paragraph at lines 744--744
+Underfull \hbox (badness 1275) in paragraph at lines 1025--1025
 []\T1/lmss/m/sl/10.95 Repozytorium tego pro-jektu dy-plo-mo-wego\T1/lmss/m/n/10
 .95 , [][]$\T1/lmtt/m/n/10.95 https : / / github . com / dciaszczyk /
  []
 
-[42] (./EE-dyplom.acr) (./EE-dyplom.sls) [43
+[50] (./EE-dyplom.acr) (./EE-dyplom.sls) [51
 
-] [44
+] [52
 
 ] (./EE-dyplom.lof)
 \tf@lof=\write11
 \openout11 = `EE-dyplom.lof'.
 
- [45]
-[46
+ [53]
+[54
 
 ] (./EE-dyplom.lot)
 \tf@lot=\write12
 \openout12 = `EE-dyplom.lot'.
 
- [47] (./EE-dyplom.aux)
+ [55] (./EE-dyplom.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -1950,17 +1953,17 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `EE-dyplom.out' has not changed.
-(rerunfilecheck)             Checksum: CAA004FD686D9DC3A4789ADDCB335B82;6376.
+(rerunfilecheck)             Checksum: B495FB23CFB824E8AC61825828E6B3E0;9763.
 Package logreq Info: Writing requests to 'EE-dyplom.run.xml'.
 \openout1 = `EE-dyplom.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 46545 strings out of 467049
- 909889 string characters out of 5410528
- 2014855 words of memory out of 5000000
- 75090 multiletter control sequences out of 15000+600000
- 707204 words of font info for 100 fonts, out of 8000000 for 9000
+ 46628 strings out of 467049
+ 910971 string characters out of 5410528
+ 2020759 words of memory out of 5000000
+ 75132 multiletter control sequences out of 15000+600000
+ 711286 words of font info for 106 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  122i,12n,131p,2502b,3233s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb><c:/texlive/202
@@ -1972,12 +1975,13 @@ onts/type1/public/lm/lmss17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/
 lm/lmss9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb><c:
 /texlive/2026/texmf-dist/fonts/type1/public/lm/lmsso10.pfb><c:/texlive/2026/tex
 mf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type
-1/public/lm/lmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.
-pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on EE-dyplom.pdf (47 pages, 1448019 bytes).
+1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.p
+fb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texlive/202
+6/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on EE-dyplom.pdf (55 pages, 1483058 bytes).
 PDF statistics:
- 729 PDF objects out of 1000 (max. 8388607)
- 609 compressed objects within 7 object streams
- 121 named destinations out of 1000 (max. 500000)
- 433 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 920 PDF objects out of 1000 (max. 8388607)
+ 789 compressed objects within 8 object streams
+ 159 named destinations out of 1000 (max. 500000)
+ 569 words of extra memory for PDF output out of 10000 (max. 10000000)
 

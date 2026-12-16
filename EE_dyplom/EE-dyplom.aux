@@ -184,30 +184,75 @@
 \@writefile{toc}{\contentsline {section}{\numberline {4.4}Metoda uwierzytelnienia przekaźnika}{30}{section.4.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4.5}Metoda budowania obwodu}{31}{section.4.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4.6}Metoda szyfrowania wiadomości}{31}{section.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4.7}Metoda odszyfrowania warstwy}{31}{section.4.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4.8}Metoda otrzymania odpowiedzi}{31}{section.4.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.7}Szyfrowanie end-to-end}{31}{section.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.8}Metoda odszyfrowania warstwy}{32}{section.4.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.9}Metoda otrzymania odpowiedzi}{32}{section.4.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.10}Model Zagrożeń}{32}{section.4.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.11}Porównanie z implementacją Tor}{32}{section.4.11}\protected@file@percent }
 \abx@aux@cite{0}{github}
 \abx@aux@segm{0}{0}{github}
 \@writefile{toc}{\contentsline {chapter}{\numberline {5}implementacja}{33}{chapter.5}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.0.1}Klient (\texttt  {OnionClient})}{33}{subsection.5.0.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.0.2}Losowość (\texttt  {OnionRandom})}{34}{subsection.5.0.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.0.3}Stałe i struktury protokołu (\texttt  {OnionProtocol.h})}{34}{subsection.5.0.3}\protected@file@percent }
-\abx@aux@cite{0}{github}
-\abx@aux@segm{0}{0}{github}
+\abx@aux@cite{0}{tor_spec}
+\abx@aux@segm{0}{0}{tor_spec}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Podział biblioteki na warstwy}}{34}{figure.caption.13}\protected@file@percent }
+\newlabel{rys:warstwy}{{10}{34}{Podział biblioteki na warstwy}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Podział na kryptografię i transport}{34}{section.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Prymitywy kryptograficzne i handshake}{34}{section.5.2}\protected@file@percent }
+\abx@aux@cite{0}{cryptobench}
+\abx@aux@segm{0}{0}{cryptobench}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Wybór implementacji X25519}{35}{section.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Format komórki i szyfrowanie warstw}{35}{section.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Rozmiary w protokole (bajty)}}{36}{table.caption.14}\protected@file@percent }
+\newlabel{tab:rozmiary}{{2}{36}{Rozmiary w protokole (bajty)}{table.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Format komórki i nakładanie warstw}}{36}{figure.caption.15}\protected@file@percent }
+\newlabel{rys:komorka}{{11}{36}{Format komórki i nakładanie warstw}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Budowa obwodu i multipleksowanie}{37}{section.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Budowa obwodu i nawiązanie połączenia z celem}}{37}{figure.caption.16}\protected@file@percent }
+\newlabel{rys:budowa}{{12}{37}{Budowa obwodu i nawiązanie połączenia z celem}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.6}Exit, cel i szyfrowanie end-to-end}{37}{section.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.7}Katalog i dobór ścieżki}{38}{section.5.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.8}Zasoby i współbieżność}{38}{section.5.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.9}Ograniczenia i brakujące elementy}{38}{section.5.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}testy}{41}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Środowisko}{41}{section.6.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Środowisko testowe}}{41}{table.caption.17}\protected@file@percent }
+\newlabel{tab:srodowisko}{{3}{41}{Środowisko testowe}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Testy jednostkowe (SelfTest)}{41}{section.6.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Zakres testów jednostkowych}}{42}{table.caption.18}\protected@file@percent }
+\newlabel{tab:selftest}{{4}{42}{Zakres testów jednostkowych}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Pozostałe szkice testowe}{42}{section.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}Porównanie implementacji X25519 i krzywych}{43}{subsection.6.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Czasy operacji na krzywych eliptycznych (DhBenchmark)}}{43}{table.caption.19}\protected@file@percent }
+\newlabel{tab:dh}{{5}{43}{Czasy operacji na krzywych eliptycznych (DhBenchmark)}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}Porównanie protokołów}{43}{subsection.6.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Narzut i czas odpowiedzi (RTT) dla danych jawnych 16 / 128 / 400 B}}{43}{table.caption.20}\protected@file@percent }
+\newlabel{tab:protokoly}{{6}{43}{Narzut i czas odpowiedzi (RTT) dla danych jawnych 16 / 128 / 400 B}{table.caption.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Zestawienie połączenia i zużycie pamięci}}{43}{table.caption.21}\protected@file@percent }
+\newlabel{tab:zasoby}{{7}{43}{Zestawienie połączenia i zużycie pamięci}{table.caption.21}{}}
 \abx@aux@cite{0}{wireshark}
 \abx@aux@segm{0}{0}{wireshark}
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}testy}{37}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Porównanie protokołów}}{44}{figure.caption.22}\protected@file@percent }
+\newlabel{rys:porownanie}{{13}{44}{Porównanie protokołów}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Test praktyczny w sieci lokalnej}{44}{section.6.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Topologia testu praktycznego}}{44}{figure.caption.23}\protected@file@percent }
+\newlabel{rys:topologia}{{14}{44}{Topologia testu praktycznego}{figure.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Przechwycony ruch}}{45}{figure.caption.24}\protected@file@percent }
+\newlabel{rys:wireshark}{{15}{45}{Przechwycony ruch}{figure.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Przechwycone pakiety podczas zestawienia obwodu i wymiany wiadomości}}{45}{table.caption.25}\protected@file@percent }
+\newlabel{tab:pakiety}{{8}{45}{Przechwycone pakiety podczas zestawienia obwodu i wymiany wiadomości}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Metoda przechwytywania ruchu}{45}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.6}Wnioski z testów}{45}{section.6.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Podsumowanie}{47}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Podsumowanie}{39}{chapter.7}\protected@file@percent }
-\@writefile{lof}{\addvspace {10\p@ }}
-\@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{Bibliografia}{41}{section*.13}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Wykaz skrótów i symboli}{43}{chapter*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Spis rysunk\'ow}{45}{chapter*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Spis tabel}{47}{chapter*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Bibliografia}{49}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Wykaz skrótów i symboli}{51}{chapter*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Spis rysunk\'ow}{53}{chapter*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Spis tabel}{55}{chapter*.32}\protected@file@percent }
 \abx@aux@read@bbl@mdfivesum{10CA6449131ACC654C00FD68F01382D8}
 \abx@aux@defaultrefcontext{0}{ide_docs}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{soax_iot_count}{nyt/global//global/global/global}
@@ -235,4 +280,4 @@
 \abx@aux@defaultrefcontext{0}{tor_spec}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{tcp_spec}{nyt/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{wifilib}{nyt/global//global/global/global}
-\gdef \@abspage@last{47}
+\gdef \@abspage@last{55}

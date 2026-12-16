@@ -1,14 +1,14 @@
 [0] Config.pm:329> INFO - This is Biber 2.22
 [0] Config.pm:332> INFO - Logfile is 'EE-dyplom.blg'
-[102] biber-MSWIN64:342> INFO - === 
-[142] Biber.pm:421> INFO - Reading 'EE-dyplom.bcf'
-[266] Biber.pm:1002> INFO - Found 26 citekeys in bib section 0
-[281] Biber.pm:4487> INFO - Processing section 0
-[291] Biber.pm:4680> INFO - Looking for bibtex file 'EE-dyplom.bib' for section 0
-[345] bibtex.pm:1713> INFO - LaTeX decoding ...
-[387] bibtex.pm:1519> INFO - Found BibTeX data source 'EE-dyplom.bib'
-[476] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'variable = shifted' with 'variable = non-ignorable'
-[477] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[477] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'pl-PL'
-[495] bbl.pm:676> INFO - Writing 'EE-dyplom.bbl' with encoding 'UTF-8'
-[502] bbl.pm:779> INFO - Output to EE-dyplom.bbl
+[180] biber-MSWIN64:342> INFO - === 
+[248] Biber.pm:421> INFO - Reading 'EE-dyplom.bcf'
+[365] Biber.pm:1002> INFO - Found 26 citekeys in bib section 0
+[385] Biber.pm:4487> INFO - Processing section 0
+[402] Biber.pm:4680> INFO - Looking for bibtex file 'EE-dyplom.bib' for section 0
+[460] bibtex.pm:1713> INFO - LaTeX decoding ...
+[512] bibtex.pm:1519> INFO - Found BibTeX data source 'EE-dyplom.bib'
+[626] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'variable = shifted' with 'variable = non-ignorable'
+[626] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[626] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'pl-PL'
+[644] bbl.pm:676> INFO - Writing 'EE-dyplom.bbl' with encoding 'UTF-8'
+[651] bbl.pm:779> INFO - Output to EE-dyplom.bbl
