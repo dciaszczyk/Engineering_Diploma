@@ -23,7 +23,7 @@
 
 // ===== KONFIGURACJA =====
 const char* WIFI_SSID     = "MojaSiec";
-const char* WIFI_PASSWORD = "MojeHaslo123";
+const char* WIFI_PASS = "MojeHaslo123";
 const uint16_t LISTEN_PORT  = 9200;
 const uint8_t  MAX_CONNS    = 4;          // jednoczesne połączenia od exitów
 const uint32_t IDLE_TIMEOUT_MS = 120000;

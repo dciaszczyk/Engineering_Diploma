@@ -32,7 +32,7 @@
 
 // ===== KONFIGURACJA =====
 const char* WIFI_SSID     = "MojaSiec";
-const char* WIFI_PASSWORD = "MojeHaslo123";
+const char* WIFI_PASS = "MojeHaslo123";
 
 // Serwer katalogowy: literał IPv6.
 const char*    DIRECTORY_HOST = "2001:fd8:0:6::1";
@@ -46,7 +46,7 @@ const uint32_t DIRECTORY_RETRY_MS = 3000;
 const uint8_t HOPS = 3;
 
 // Klucz publiczny celu (64 znaki hex, linia 'public key:' z logu OnionService). Adres i port cel ma w katalogu.
-const char* SERVICE_PUB_HEX = "0000000000000000000000000000000000000000000000000000000000000000";
+const char* SERVICE_PUB_HEX = "e065ea41e510f8161e24507c06615badfd5302c6e37333f84b16c885cc08770a";
 
 // Opcjonalnie: klucz publiczny relaya, który ma być OSTATNIM hopem (exitem). Katalog nie mówi, które relaye są
 // exitami (EXIT_ENABLED w OnionRelay i cel na liście EXIT_ALLOW), więc najpewniej jest wskazać go tutaj.

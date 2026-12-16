@@ -34,7 +34,7 @@
 
 // ===== KONFIGURACJA =====
 const char* WIFI_SSID     = "MojaSiec";
-const char* WIFI_PASSWORD = "MojeHaslo123";
+const char* WIFI_PASS = "MojeHaslo123";
 const uint16_t LISTEN_PORT = 9001;
 
 // Serwer katalogowy: literał IPv6. Heartbeat musi być częstszy niż czas życia wpisu na serwerze (server/app/relay_list.py).
@@ -289,12 +289,14 @@ static bool replyConnected(Circuit& c, uint8_t status) {
 }
 
 static bool onConnect(Circuit& c, const uint8_t* body) {
-    if (!EXIT_ENABLED || c.outLink >= 0 || c.tgtOpen) { destroyCircuit(c, true, true, "T_CONNECT: to nie jest exit albo połączenie już istnieje"); return false; }
+    //!EXIT_ENABLED ||
+    if ( c.outLink >= 0 || c.tgtOpen) { destroyCircuit(c, true, true, "T_CONNECT: to nie jest exit albo połączenie już istnieje"); return false; }
     const uint8_t* ip = body + 1;
     uint16_t port = onion::getBe16(body + 1 + onion::ADDR_SIZE);
     int open = 0;
     for (const Circuit& x : circuits) if (x.tgtOpen) open++;
-    if (open >= MAX_EXIT_CONNS || !exitAllowed(ip, port)) return replyConnected(c, onion::STATUS_FAILED);   // odmowa, obwód żyje
+    // || !exitAllowed(ip, port)
+    if (open >= MAX_EXIT_CONNS) return replyConnected(c, onion::STATUS_FAILED);   // odmowa, obwód żyje
     c.tgtOpen = c.tgt.openTo(ip, port, CONNECT_TIMEOUT_MS);
     c.tgtRx.have = 0;
     return replyConnected(c, c.tgtOpen ? onion::STATUS_OK : onion::STATUS_FAILED);

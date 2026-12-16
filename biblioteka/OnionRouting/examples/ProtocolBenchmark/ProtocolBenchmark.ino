@@ -20,7 +20,7 @@
 
 // ===== KONFIGURACJA =====
 const char* WIFI_SSID     = "MojaSiec";
-const char* WIFI_PASSWORD = "MojeHaslo123";
+const char* WIFI_PASS = "MojeHaslo123";
 const char*    SERVER_IP = "2001:db8:0:6::1";                    // komputer z bench_server.py 
 const uint16_t PORT_TCP = 7001, PORT_HTTP = 7002, PORT_HTTPS = 7003, PORT_MQTT = 7004, PORT_COAP = 7005;
 const char*    TLS_CA_PEM = "";                               // certyfikat serwera (PEM) do weryfikacji; pusty = bez weryfikacji
@@ -29,7 +29,7 @@ const char*    TLS_CA_PEM = "";                               // certyfikat serw
 const char*    DIRECTORY_HOST = "2001:db8:0:6::1";               // serwer katalogowy
 const uint16_t DIRECTORY_PORT = DIRECTORY_DEFAULT_PORT;
 const uint8_t  HOPS = 3;                                      // relayów w obwodzie z exitem (onion::MIN_HOPS..MAX_HOPS)
-const char*    SERVICE_PUB_HEX = "0000000000000000000000000000000000000000000000000000000000000000";   // klucz OnionService
+const char*    SERVICE_PUB_HEX = "3070329ccc8245a9943cf21bc1a2ffda91016d350d1e2d3ecfe4d5f190b97467";   // klucz OnionService
 const char*    EXIT_PUB_HEX    = "";                          // klucz relaya-exitu (ostatni hop); pusty = ostatni hop losowy
 
 // Które protokoły mierzyć.
