@@ -526,13 +526,13 @@ Conclusions [TODO]
     U podstawy przesyłania informacji własnym protokołem jest format pakietu. Bez niego, odbiorca nie zrozumie co mu przekazujemy, ani nie będzie wiedział czy otrzymał całość.
     Jak wspomniałem przy omawianiu wymagań dla implementacji tej techniki, dobrym wzorcem formatu pakietu jest ten używany przez sieć Tor\cite{tor_spec}. Cechuje się on
     długością pakietu 514 bajtów, w której przenacza się w komórce 5 bajtów na nagłówek jawny (cztery bajty na ID obwodu, i jeden na komendę), a ostatnie 509 bajtów na przekazywaną zawartość. 
-    Na te 509 bajtów składa się kolejne 19 bajtów nagłówka (8 bajtów wyzerowane aby rozpoznać że komórka jest dla przekaźnika, kolejne 8 to weryfikacja integralności
-    wiadomości, jeden bajt to komenda a ostatnie dwa to długość wiadomości) oraz pozostałe 490 bajtów na dane. Daje to wykorzystanie maksymalnie ~96\% 
-    przesyłanych bajtów na faktyczne dane. Dodatkowo
+    Na te 509 bajtów składa się kolejne 16 bajtów nagłówka (8 bajtów wyzerowane aby rozpoznać że komórka jest dla przekaźnika, kolejne 8 to weryfikacja integralności
+    wiadomości, jeden bajt to komenda a ostatnie dwa to długość wiadomości) oraz pozostałe 493 bajtów na dane, gdzie pierwsze trzy bajty odpowiadają za komendę 
+    oraz długość wiadomości. Daje to wykorzystanie maksymalnie ~95,3\% przesyłanych bajtów na faktyczne dane. Dodatkowo
     przesyłane dane są obciążone wielkością nagłówków poszczególnych warstw modelu OSI, to jest nagłówek TCP warstwy transportowej (20 bajtów)\cite{tcp_spec}, 
     nagłówek IPv6 warstwy sieciowej (40 bajtów)\cite{ipv6_spec}, oraz nagłówek 802.11 warstwy łącza danych (przeważnie 24 bajty)\cite{ieee80211_spec}. Oczywiście
     tych warstw nie da się uniknąć, i każdy inny protokół sieciowy także będzie je posiadał, więc nie ma sensu brać ich pod uwagę, warto jednak o nich wspomnieć
-    dla jasności. Wyjątkiem może być protokół MQTT, który operuje na UDP, ale nie zapewnia dostarczenia pakietów, więc nie powinno być wykorzystane w tym przypadku.
+    dla jasności. Wyjątkiem może być protokół CoAP, który operuje na UDP, ale nie zapewnia dostarczenia pakietów, więc nie powinno być wykorzystane w tym przypadku.
     
     \begin{figure}[H]
 	    \centering \includegraphics[width=16cm]{rysunki/osi_model.png} 
@@ -552,10 +552,12 @@ Conclusions [TODO]
 
     \begin{itemize}
         \item CREATE - Wykorzystywane do tworzenia obwodu, konkretnie do dołączania kolejnego przekaźnika. Przesyła wersję protokołu i klucz, łącznie 33 bajty danych.
-        \item CREATED - Zwrotka zawierająca tag do weryfikacji zgodności przesyłanej wiadomości oraz uwierzytelnia się swoim kluczem prywatnym, łącznie 64 bajty danych.
-        \item RELAY - Służy do przekazania wiadomości do następnego przekaźnika w obwodzie tak długo jak 8 bajtów RECOGNIZED się nie wyzeruje, wtedy wewnętrzna komenda jest interpretowana,
-        \item DESTROY - Zamyka obwód bez odpowiedzi zwrotnej. Nie jest szyfrowana więc jest niewairygodna. Przyjmowana przez pierwszego odbiorcę, dalej przekazywana jako RELAY
-        do nadawcy, aby zdecydował co robić. Służy do obsługi wszelkich utrat połączeń, pełnych przekaźników itd.
+        Nadaje z ID obwodu równym zero, aby przekaźnik go nadał,
+        \item CREATED - Zwrotka zawierająca tag do weryfikacji zgodności przesyłanej wiadomości oraz uwierzytelnia się swoim kluczem prywatnym, łącznie 80 bajtów
+         danych (R - 32, potwierdzenie - 32 i 16 bajtów to echo klucza),
+        \item RELAY - Służy do przekazania wiadomości do następnego przekaźnika w obwodzie tak długo jak 8 bajtów RECOGNIZED się nie wyzeruje, wtedy wewnętrzna 
+        komenda jest interpretowana,
+        \item DESTROY - Zamyka obwód bez odpowiedzi zwrotnej. Nie jest szyfrowana więc jest niewiarygodna. Wysyłana w obie strony gdy wystąpi w środku obwodu.
     \end{itemize}
 
     Gdy klient tworzy obwód, wysyła komendę CREATE z zerowym ID obwodu. Gdy przekaźnik odsyła komendę CREATED po ustaleniu wspólnego sekretu i uwierzytelnieniu się, odsyła
@@ -569,7 +571,7 @@ Conclusions [TODO]
         \item DATA - dwukierunkowa, zawiera od 1 do 490 bajtów danych które ostatni przekaźnik nadaje do odbiorcy,
         \item END - dwukierunkowa, zawiera powód, zamyka połączenie,
         \item CONECTED - pusta zwrotka od ostatniego przekaźnika informująca o otwarciu połączenia z odbiorcą,
-        \item EXTEND - łącznie 85 bajtów, zawiera 33 bajty CREATE oraz 18 bajtów adresu i portu następnego przekaźnika, łącznie 51 bajtów, 
+        \item EXTEND - łącznie 52 bajty, zawiera 33 bajty CREATE oraz 18 bajtów adresu i portu następnego przekaźnika, łącznie 52 bajty z samą komendą, 
         \item EXTENDED - Zwrotka przedłużenia analogiczna do tworzenia.
     \end{itemize}
 
@@ -626,7 +628,8 @@ Conclusions [TODO]
     % (poniżej akapit do dopisania po obecnym tekście)
     Dla komórki skierowanej do hopa docelowego klient najpierw liczy digest (HMAC obcięty do 8 B z numerem komórki, kluczem tego hopa i całą treścią, wraz z losowym dopełnieniem),
     a potem nakłada warstwy AES-256-CTR od hopa docelowego do pierwszego. Każdy kierunek każdego hopa ma osobny klucz, a pozycja w strumieniu klucza wynika
-    z numeru komórki, więc nie przesyła się nonce'ów, a ładunek ma 509 B na każdym hopie niezależnie od ich liczby. Po $2^{32}$ komórkach na hop i kierunek
+    z numeru komórki, więc nie wykorzystuje nonce'ów (ang. Number Used Once), a ładunek ma 509 B na każdym hopie niezależnie od ich liczby. Po $2^{32}$ 
+    komórkach na hop i kierunek
     obwód trzeba zbudować od nowa.
     
     \section{Szyfrowanie end-to-end}
@@ -732,8 +735,8 @@ Conclusions [TODO]
     \section{Format komórki i szyfrowanie warstw}
     
     Komórka ma stałe 514 bajtów, jak w Torze. W implementacji nagłówek jawny to \texttt{circuitId} (4 B) i polecenie (1 B). Po zdjęciu wszystkich warstw
-    ładunek ma postać \texttt{recognized}(8 B zer) $\|$ \texttt{digest}(8 B) $\|$ treść (493 B), a pierwszy bajt treści to polecenie wewnętrzne.
-    Długość jest zapisana dopiero w nagłówku polecenia (\texttt{T\_DATA} ma 3 B nagłówka), więc w jednej komórce mieści się 490 B danych.
+    ładunek ma postać \texttt{recognized}(8 B zer) $\|$ \texttt{digest}(8 B) $\|$ treść (493 B), gdzie pierwszy bajt treści to polecenie wewnętrzne a następne
+    dwa to długość ładunku, więc w jednej komórce mieści się 490 B danych.
     
     \begin{table}[H]
         \centering
@@ -811,6 +814,8 @@ Conclusions [TODO]
     
     Katalog to prosty serwer TCP z trzema operacjami, jedną na połączenie: rejestracja (\texttt{R}), heartbeat (\texttt{H}) i lista (\texttt{L}, z filtrem rodzaju).
     Rekord węzła ma 51 B (rodzaj, port, adres IPv6, klucz publiczny). Adres IP serwer bierze z samego połączenia, a port podaje rejestrujący się węzeł.
+    Nie rozróżnia przekaźników wyjściowych od pozostałych, ale pilnuje że żyją pingiem co kilkadziesiąt sekund. Dodatkowo, dostępny jest podgląd stanu
+    katalogu na porcie 8081.
     Wpis wygasa bez heartbeatu, dlatego przekaźnik i cel wysyłają go cyklicznie. Zapytanie jest blokujące (nowe połączenie, do kilku sekund przy braku
     odpowiedzi), więc działa w osobnym zadaniu FreeRTOS przypiętym do rdzenia: rdzenia 1 na ESP32-S3 i rdzenia 0 na jednordzeniowym ESP32-C6.
     

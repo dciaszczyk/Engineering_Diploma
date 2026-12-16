@@ -27,7 +27,7 @@ struct Proto;
 // ===== KONFIGURACJA =====
 const char*    WIFI_SSID  = "MojaSiec";
 const char*    WIFI_PASS  = "MojeHaslo123";
-const char*    SERVER_IP  = "2001:db8:0:6::1";                  // komputer z bench_server.py (IPv6 lub IPv4)
+const char*    SERVER_IP  = "2001:fd8:0:6::1";                  // komputer z bench_server.py (IPv6 lub IPv4)
 const uint16_t PORT_TCP = 7001, PORT_HTTP = 7002, PORT_HTTPS = 7003, PORT_MQTT = 7004, PORT_COAP = 7005;
 
 // Które protokoły mierzyć.

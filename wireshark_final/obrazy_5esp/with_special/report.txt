@@ -1,0 +1,34 @@
+RAPORT KOMUNIKACJI PCAP
+========================================
+Pakietów: 78
+Bajtów:   34,224
+Czas:     15.92 s
+Węzłów:   6
+Protokoły: {'TCP': np.int64(78)}
+
+Top 10 nadawców:
+  relay1: 20
+  relay2: 18
+  relay3: 15
+  klient1: 12
+  odbiorca: 7
+  router_dir: 6
+
+Top 10 odbiorców:
+  relay1: 20
+  relay2: 18
+  relay3: 15
+  klient1: 12
+  odbiorca: 7
+  router_dir: 6
+
+Top 10 par:
+  klient1 <-> relay1: 20
+  relay1 <-> relay2: 18
+  relay2 <-> relay3: 16
+  odbiorca <-> relay3: 12
+  klient1 <-> router_dir: 4
+  odbiorca <-> router_dir: 2
+  relay3 <-> router_dir: 2
+  relay2 <-> router_dir: 2
+  relay1 <-> router_dir: 2

@@ -1,0 +1,11 @@
+{
+  "klient1":    "2001:fd8:0:6:d2cf:13ff:fe23:f740",
+  "relay1":    "2001:fd8:0:6:3685:18ff:fe40:cd48",
+  "relay2":    "2001:fd8:0:6:3685:18ff:fe40:3fcc",
+  "relay3":    "2001:fd8:0:6:82b5:4eff:fef6:ae3c",
+  "odbiorca":  "2001:fd8:0:6:3685:18ff:fe43:592c",
+  "router_dir":"2001:fd8:0:6::1",
+  "klient2":    "2001:fd8:0:6:12b4:1dff:fec3:faf8",
+  "relay4":    "2001:fd8:0:6:3685:18ff:fe40:16a8",
+  "odbiorca2":  "2001:fd8:0:6:3685:18ff:fe40:2fd4"
+}
