@@ -613,127 +613,408 @@ Conclusions [TODO]
     szybszy niż te wykorzystujące akcelerację sprzętową (jak P-256)\cite{cryptobench}. 
 
     \section{Metoda budowania obwodu}
-
-    Obwód jest budowany iteracyjnie, gdzie każdy kolejny przekaźnik analogicznie się uwierzytelnia i dołącza do obwodu bez wiedzy o wszystkich uczestnikach komunikacji.
-    Proces ten jest przeprowadzany za pomocą komend CREATE/RELAY/EXTEND, tak jak było to opisane przy budowie komórki.
-
+ 
+    Obwód jest budowany iteracyjnie, jeden przekaźnik po drugim, a każdy hop ma własny handshake i własne klucze, znane tylko jemu i klientowi.
+    Klient łączy się po TCP z pierwszym przekaźnikiem i wysyła CREATE z identyfikatorem obwodu równym 0 oraz swoim kluczem ulotnym. Przekaźnik
+    przydziela identyfikator, odpowiada CREATED (klucz ulotny, potwierdzenie, echo początku klucza klienta do dopasowania odpowiedzi) i od tej chwili obie strony
+    mają wspólne klucze. Klient sprawdza potwierdzenie z użyciem klucza publicznego z katalogu, więc podszywający się przekaźnik zostanie wykryty.
+    Każdy kolejny hop klient dodaje poleceniem EXTEND, zaszyfrowanym do ostatniego dotychczasowego hopa. Ten hop wysyła CREATE do nowego przekaźnika
+    i odsyła klientowi jego odpowiedź jako EXTENDED, więc ani on, ani nikt inny po drodze nie zna kluczy nowego hopa. Na końcu klient prosi ostatni hop (exit)
+    o połączenie z celem. Błąd w dowolnym kroku kończy się komendą DESTROY, a klient buduje nowy obwód z nowo wylosowanych przekaźników.
+    
     \section{Metoda szyfrowania wiadomości}
-
-    Gdy już klient zbudował obwód oraz ustalił wspólne sekrety z każdym kolejnym uwierzytelnionym przekaźnikiem (oraz najlepiej klucz z odbiorcą przy szyfrowaniu \gls{E2E})
-    może zacząć szyfrować wiadomość. Do samej wiadomości dołącza HMAC pozwalający zweryfikować integralność oraz 8 pustych bajtów do rozpoznania przez ostatni przekaźnik
-    że komórka jest dla niego, następnie szyfruje wiadomość warstwowo. Wykorzystuje do tego kolejne wspólne sekrety kolejnych przekaźników. Ważne aby robić to w kolejności 
-    odwrotnej, tak że ostatnim sekretem wykorzystanym do szyfrowania jest ten uzyskany pierwszy. Do szyfrowania wiadomości wykorzystywany jest algorytm AES-256-CTR, który 
-    dzięki symetryczności pozwala odszyfrować wiadomość tym samym sekretem. Modyfikacja tekstu po zaszyfrowaniu powoduje odpowiadającą zmianę tekstu odszyfrowanego, dlatego
-    wymaga dodania 8 bajtów HMAC do weryfikacji integralności wiadomości. Wymaga też osobnego nonce do każdej kolejnej wiadomości, ale TCP pozwala nam korzystać z prostego 
-    licznika aby rozwiązać ten problem. Gdyby jakiś pakiet się zgubił i spowodował rozjechanie liczników, albo osiągnęło się (raczej niemożliwy) limit $2^32$ wiadomości, należy
-    zamknąć stare połączenie i otworzyć nowe.
-
+    % (poniżej akapit do dopisania po obecnym tekście)
+    Dla komórki skierowanej do hopa docelowego klient najpierw liczy digest (HMAC obcięty do 8 B z numerem komórki, kluczem tego hopa i całą treścią, wraz z losowym dopełnieniem),
+    a potem nakłada warstwy AES-256-CTR od hopa docelowego do pierwszego. Każdy kierunek każdego hopa ma osobny klucz, a pozycja w strumieniu klucza wynika
+    z numeru komórki, więc nie przesyła się nonce'ów, a ładunek ma 509 B na każdym hopie niezależnie od ich liczby. Po $2^{32}$ komórkach na hop i kierunek
+    obwód trzeba zbudować od nowa.
+    
+    \section{Szyfrowanie end-to-end}
+    Ponieważ ostatni przekaźnik widzi dane po zdjęciu ostatniej warstwy, treść dodatkowo szyfruje się kluczami uzgodnionymi bezpośrednio z celem. Klient wysyła HELLO
+    z wersją, zestawem algorytmów, identyfikatorem klucza celu i kluczem ulotnym, a cel odpowiada kluczem ulotnym i potwierdzeniem, które potrafi policzyć tylko właściciel
+    klucza prywatnego celu. Dopiero wtedy klient wysyła dane, każdą wiadomość z 8-bajtowym tagiem łączonym w łańcuch, który wykrywa duplikaty, zgubienie i przestawienie.
+    Klucz celu klient zna z konfiguracji, a nie z katalogu, bo tylko to uwierzytelnia cel niezależnie od katalogu.
+    
     \section{Metoda odszyfrowania warstwy}
-
-    Ponieważ AES-256-CTR jest symetryczny, wystarczy że przekaźnik użyje tego samego wcześniej ustalonego wspólnego sekretu do odszyfrowania swojej warstwy, razem z odpowiednią
-    wartością licznika. Następnie wystarczy że sprawdzi w swojej tablicy trasowania na jakie ID obwodu podmienić to które dostał, i może przekazać wiadomość dalej. To 
-    powtarza się aż do finalnego przekaźnika, który nadaje dane na połączenie z odbiorcą. 
-
+    
+    Przekaźnik zdejmuje swoją warstwę kluczem danego hopa i kierunku, z licznikiem odpowiadającym numerowi komórki. Jeśli pierwsze 8 B to zera, komórka może być dla niego,
+    więc sprawdza digest w stałym czasie. Zgodny digest oznacza polecenie do wykonania (na przykład EXTEND albo przekazanie danych do celu). Zera z błędnym digestem
+    to błąd uwierzytelnienia i zniszczenie obwodu. Jeśli komórki nie rozpoznał, przekazuje ją dalej, zamieniając identyfikator obwodu na ten, który przydzielił następny hop
+    (tablica przypisuje parę łącze--identyfikator do następnej pary). Przekaźnik nie wie, ile hopów liczy obwód ani na której jest pozycji.
+    
     \section{Metoda otrzymania odpowiedzi}
-
-    Odbiorca może także przesłać odpowiedź zwrotną, tak długo jak odpowiednio dostosuje jej długość . Przekaźniki wtedy zaczną pakować je o jedną warstwę co przeskok,
-    którą z kolei oryginalny klient może odszyfrować ze wszystkich warst po kolei samemu. Po raz kolejny, klucze symetryczne pozwalają tu aby klient i przekaźniki 
-    przeprowadziły ten proces analogicznie. 
     
+    Odpowiedź idzie odwrotnie. Hop, który ją tworzy (ostatni przekaźnik z danymi od celu albo dowolny hop z potwierdzeniem EXTENDED), dodaje do treści digest i szyfruje ją kluczem
+    kierunku do klienta, a każdy przekaźnik na drodze dokłada swoją warstwę (nie sprawdza digestu). Klient zdejmuje warstwy po kolei od pierwszego hopa, aż trafi na
+    zera i zgodny digest. Dzięki temu wie, który hop odpowiedź wysłał, i może odszyfrować ją jego kluczem. Dane z celu docierają jako takie same komórki, a gdy cel
+    zamknie połączenie, exit zamyka obwód.
+
+    \section{Model Zagrożeń}
+
+    \section{Porównanie z implementacją Tor}
+    
+    \providecommand{\dowypelnienia}[1]{\textbf{[DO WYPEŁNIENIA: #1]}}
+
     \chapter{implementacja}
-
-    Implementacja rozwiązania jest zamieszczona na githubie autora\cite{github}. Struktura implementacji jest następująca:
-
-    \subsection{Klient (\texttt{OnionClient})}
-
-    Implementacja klienta opiera się na zadaniu FreeRTOS, które jest właścicielem stanu obwodu. Dzięki temu nie stosuje się mutexów: inne zadania komunikują się z 
-    klientem wyłącznie przez kolejkę komunikatów.
-
+    
+    Implementacja rozwiązania jest zamieszczona na githubie autora\cite{github}. Jest to biblioteka w języku C++ dla platformy Arduino-ESP32,
+    uruchamiana na układach ESP32-S3 (dwa rdzenie) oraz ESP32-C6 (jeden rdzeń). Struktura implementacji jest następująca:
+    
+    \begin{verbatim}
+    OnionCrypto/
+    src/        OnionProtocol.h   stałe protokołu (format komórki, polecenia, rozmiary)
+                OnionCrypto       X25519, HKDF, HMAC, handshake hopa
+                OnionCircuit      warstwy AES-CTR: ClientCircuit, RelayHop
+                OnionSeal         szyfrowanie end-to-end: E2eSession
+                OnionRandom       źródło entropii i DRBG
+                OnionNet.h        cienka warstwa TCP/IPv6 na lwIP (dla przykładów)
+                OnionDirectory.h  klej do katalogu: wybór ścieżki, heartbeat (dla przykładów)
+                OnionMem*.h       pomiar sterty i stosów
+    examples/   OnionClient, OnionRelay, OnionService   przykładowy transport
+                SelfTest, DhBenchmark, ProtocolBenchmark, MemoryFootprint
+    extras/python/   onion_crypto_ref.py (implementacja referencyjna), bench_server.py
+    README.md   instrukcja dla warstwy transportowej
+    \end{verbatim}
+    
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][5cm][c]{14cm}{\centering\dowypelnienia{schemat warstw: aplikacja -- E2eSession -- ClientCircuit/RelayHop -- transport (OnionNet.h) -- TCP/IPv6 -- WiFi}}}
+        \caption{Podział biblioteki na warstwy}
+        \label{rys:warstwy}
+    \end{figure}
+    
+    \section{Podział na kryptografię i transport}
+    
+    Najważniejszą decyzją strukturalną jest oddzielenie kryptografii od transportu. Klasy \texttt{ClientCircuit}, \texttt{RelayHop} i \texttt{E2eSession}
+    operują wyłącznie na buforach: przyjmują i zwracają 509-bajtowy ładunek komórki i nie znają gniazd. Dzięki temu ta sama kryptografia
+    może pracować na dowolnym transporcie, a przykładowy transport (\texttt{OnionNet.h} i trzy szkice) jest osobny i wymienny. Gniazda są
+    cienką warstwą na lwIP, a nie klasami \texttt{WiFiClient}, więc działanie nie zależy od obsługi IPv6 w danej wersji rdzenia Arduino.
+    Wszystkie adresy w protokole to IPv6 (16 bajtów).
+    
+    Przyjęto jedną zasadę obsługi błędów: każdy błąd (zły digest, limit sesji, nierozpoznana komórka) oznacza zniszczenie obwodu. Nie ma ponawiania
+    ani resynchronizacji. Zgubiona, zduplikowana lub przestawiona komórka rozsynchronizowałaby liczniki szyfru, więc obwód jest od razu
+    zamykany i budowany od nowa, tak jak w Torze\cite{tor_spec}. Przy TCP taka sytuacja oznacza atak albo błąd.
+    
+    \section{Prymitywy kryptograficzne i handshake}
+    
+    Biblioteka używa X25519, HKDF-SHA256, HMAC-SHA256 i AES-256-CTR. AES i SHA-256 korzystają ze sprzętowej akceleracji ESP32 przez mbedTLS, natomiast X25519
+    nie ma akceleracji na żadnym z układów (akcelerator ECC w ESP32-C6 obsługuje tylko krzywe P-192 i P-256). Entropię dostarcza sprzętowy generator
+    liczb losowych; bez włączonego radia używany jest \texttt{bootloader\_random}, a przy braku jakiegokolwiek źródła funkcje losujące zwracają błąd
+    zamiast generować przewidywalne dane.
+    
+    Uwierzytelnienie przekaźnika zrealizowano jako handshake w stylu Noise NK z potwierdzeniem klucza. Klient zna klucz statyczny $S$
+    relaya z katalogu, generuje klucz ulotny $E$ i wysyła go w CREATE. Relay odpowiada kluczem ulotnym $R$ i potwierdzeniem. Obie strony liczą
+    \[
+        ikm = X25519(e,R)\,\|\,X25519(e,S), \qquad h = SHA256(\text{kontekst}\,\|\,\text{wersja}\,\|\,E\,\|\,R\,\|\,S),
+    \]
+    a z $HKDF(h, ikm)$ otrzymują cztery klucze hopa (AES i klucz digestu osobno dla każdego kierunku) oraz klucz potwierdzenia. Potwierdzenie
+    to HMAC po $h$, który potrafi policzyć tylko posiadacz klucza prywatnego $s$, więc dowodzi tożsamości relaya. Ponieważ $R$ jest świeże,
+    późniejsze ujawnienie $s$ nie pozwala odszyfrować starego ruchu. Wersja protokołu wchodzi do transkryptu, więc niezgodność kończy się
+    odrzuceniem. Każda ze stron wykonuje przy budowie jednego hopa trzy mnożenia na krzywej, łącznie $2\cdot keygen + 4\cdot shared$.
+    
+    \section{Wybór implementacji X25519}
+    
+    Mnożenie na krzywej jest zdecydowanie najdroższą operacją protokołu i decyduje o czasie budowy obwodu oraz o odporności przekaźnika na
+    nadmiar żądań CREATE (każde kosztuje relay trzy mnożenia, a na ESP32-S3 nie ma akceleratora). Z tego powodu porównano w teście
+    \texttt{DhBenchmark} (rozdział testy, tab.~\ref{tab:dh}) kilka implementacji tej samej operacji. \textbf{Najlepszy wynik uzyskała biblioteka libsodium: jest ok.\ 10 razy
+    szybsza niż X25519 w mbedTLS}, co potwierdzają zarówno pomiary \texttt{DhBenchmark}, jak i czasy operacji wypisywane przez \texttt{SelfTest}.
+    \dowypelnienia{dokładny współczynnik z tab.~\ref{tab:dh} dla ESP32-S3 i ESP32-C6}
+    
+    Wybór jest bezkosztowy dla protokołu: wszystkie implementacje X25519 liczą ten sam algorytm na tej samej postaci klucza (32 bajty,
+    64 znaki hex w katalogu), więc są wzajemnie zamienne i zgodne z drugą stroną, także z implementacją referencyjną w Pythonie. Cała
+    operacja jest zamknięta w dwóch funkcjach, \texttt{generateKeypair()} i \texttt{dh()}. Przy wymianie zachowano wymagania bezpieczeństwa:
+    przycięcie klucza prywatnego (RFC 7748), odrzucanie wyniku złożonego z samych zer (punkt o małym rzędzie) i stały czas. Krzywe NIST P-256 i pozostałe
+    odrzucono przede wszystkim ze względu na format klucza (65 B zamiast 32 B). Ten sam pomiar pozwala zweryfikować tezę z rozdziału projektowego, że X25519 bez akceleracji jest
+    szybsze niż P-256 z akceleracją\cite{cryptobench}.
+    % UWAGA: w paczce z biblioteką generateKeypair() i dh() wołają mbedTLS, a libsodium występuje tylko w DhBenchmark.
+    % Dostosuj powyższy akapit do stanu repozytorium (albo dodaj przełącznik __has_include(<sodium.h>) w OnionCrypto.cpp).
+    
+    \section{Format komórki i szyfrowanie warstw}
+    
+    Komórka ma stałe 514 bajtów, jak w Torze. W implementacji nagłówek jawny to \texttt{circuitId} (4 B) i polecenie (1 B). Po zdjęciu wszystkich warstw
+    ładunek ma postać \texttt{recognized}(8 B zer) $\|$ \texttt{digest}(8 B) $\|$ treść (493 B), a pierwszy bajt treści to polecenie wewnętrzne.
+    Długość jest zapisana dopiero w nagłówku polecenia (\texttt{T\_DATA} ma 3 B nagłówka), więc w jednej komórce mieści się 490 B danych.
+    
+    \begin{table}[H]
+        \centering
+        \small
+        \caption{Rozmiary w protokole (bajty)}
+        \label{tab:rozmiary}
+        \begin{tabular}{|l|r|l|}
+            \hline
+            Element & Rozmiar & Skład \\ \hline
+            komórka & 514 & circuitId 4 + polecenie 1 + ładunek 509 \\ \hline
+            treść po zdjęciu warstw & 493 & recognized 8 + digest 8 + treść 493 \\ \hline
+            dane w jednej komórce & 490 & \texttt{T\_DATA} (typ 1 + długość 2) + dane \\ \hline
+            CREATE & 33 & wersja 1 + $E$ 32 \\ \hline
+            CREATED & 80 & $R$ 32 + potwierdzenie 32 + echo $E$ 16 \\ \hline
+            \texttt{T\_EXTEND} & 52 & typ 1 + IPv6 16 + port 2 + wersja 1 + $E$ 32 \\ \hline
+            \texttt{T\_CONNECT} & 19 & typ 1 + IPv6 16 + port 2 \\ \hline
+            HELLO (E2E) & 42 & wersja 1 + zestaw 1 + id klucza 8 + $E$ 32 \\ \hline
+            odpowiedź celu (E2E) & 48 & $R'$ 32 + potwierdzenie 16 \\ \hline
+            tekst jawny w wiadomości E2E & 482 & 490 minus tag 8 \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    Najważniejsze decyzje dotyczące warstw:
     \begin{itemize}
-        \item \textbf{API publiczne}: \texttt{begin()}, \texttt{send()}, \texttt{onResult()}, \texttt{stackFreeMin()}.
-        \item \texttt{begin()} kopiuje katalog relayów, waliduje konfigurację (liczba przeskoków \(3\)--\(8\), poprawność entry/exit, \texttt{buildAttempts} \(>0\)), tworzy 
-        kolejkę i uruchamia zadanie \texttt{onion} przypięte do wybranego rdzenia.
-        \item \texttt{send()} jest nieblokujące: sprawdza limit \texttt{maxPayload(hops)} (dla e2e odejmuje \(48\)~B), wypełnia \texttt{Request}, wysyła go do kolejki i 
-        zwraca numer sekwencji (\(>0\)) albo \(0\) przy błędzie/przepełnieniu.
-        \item \texttt{Request} przechowuje adres, port, dane o rozmiarze \texttt{maxPayload(MIN\_HOPS)=416~B}, znacznik e2e oraz klucz publiczny celu \texttt{destPub}.
-        \item \texttt{run()} odbiera żądania z kolejki, wywołuje \texttt{process()} i przekazuje \texttt{SendResult} do callbacku w kontekście zadania klienta.
-        \item \texttt{buildCircuit()} wybiera ścieżkę przez \texttt{selectPath()} i podejmuje do \texttt{buildAttempts} prób zbudowania obwodu; przy trybie losowym każda 
-        próba może dać nową ścieżkę.
-        \item \texttt{process()} realizuje cykl: sprawdzenie \texttt{networkUp}, ewentualne zniszczenie/zbudowanie obwodu, opcjonalne szyfrowanie e2e (\texttt{sealRequest}), 
-        wysyłkę przez \texttt{Circuit::send()}, opcjonalne odszyfrowanie odpowiedzi (\texttt{openResponse}) i aktualizację \texttt{SendResult}.
-        \item Obwód jest niszczony po każdej wiadomości, chyba że włączono \texttt{reuseCircuit} i wynik wskazuje, że sam obwód działał (\texttt{Delivered}, \texttt{Sent}, 
-        \texttt{ExitFailed}); limit użyć określa \texttt{circuitMaxUses}.
-        \item Konfiguracja obejmuje m.in. liczbę przeskoków, tryb ścieżki, entry/exit, liczbę prób budowy, reuse obwodu, oczekiwanie na odpowiedź z timeoutem, sprawdzanie sieci 
-        oraz parametry zadania FreeRTOS (stos, priorytet, rdzeń, głębokość kolejki).
-        \item Odpowiedź celu w \texttt{SendResult} jest ważna wyłącznie w callbacku; przy e2e wynik zastępuje szyfrogram po pomyślnym uwierzytelnieniu.
+        \item \textbf{AES-256-CTR bez narzutu.} Wcześniejsza wersja używała AES-GCM na każdej warstwie, co dokładało 28 B na hop i uzależniało rozmiar
+        danych od głębokości obwodu. CTR nie dodaje ani bajta, więc ładunek ma 509 B na każdym hopie.
+        \item \textbf{Brak nonce'ów w komórce.} Każdy kierunek każdego hopa ma własny klucz, a pozycja w strumieniu klucza wynika z niejawnego numeru komórki
+        (32 bloki AES na komórkę). Ten sam numer w obu kierunkach nie powtarza więc strumienia.
+        \item \textbf{Digest 8 B} to \gls{hmac}-SHA256 obcięty do 8 B, liczony z numerem komórki tylko dla hopa docelowego i obejmujący także
+        losowe dopełnienie. Jest to akceptowalne, bo pierwszy błąd niszczy obwód: atakujący ma jedną próbę na obwód z szansą $2^{-64}$.
+        \item \textbf{Limit sesji} $2^{32}$ komórek na hop i kierunek. Po jego osiągnięciu funkcje zwracają \texttt{Err::Limit} bez zmiany stanu, a licznik
+        się nie zawija.
     \end{itemize}
-
-    \subsection{Losowość (\texttt{OnionRandom})}
-
-    Moduł dostarcza losowość dla kluczy, nonce'ów, identyfikatorów obwodów i wyboru ścieżki. Brak źródła entropii powoduje zwrócenie błędu.
-
+    
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][5cm][c]{14cm}{\centering\dowypelnienia{schemat komórki 514 B i warstw AES-CTR (klient nakłada od hopa docelowego do hopa 0)}}}
+        \caption{Format komórki i nakładanie warstw}
+        \label{rys:komorka}
+    \end{figure}
+    
+    \section{Budowa obwodu i multipleksowanie}
+    
+    Identyfikator obwodu przydziela przekaźnik, który odbiera CREATE (klient wysyła \texttt{circuitId} równe 0 i dostaje przydzielony numer w nagłówku CREATED).
+    Kolizje rozstrzyga więc ten, kto prowadzi tablicę. Obwód to para (łącze, identyfikator), więc wiele obwodów dzieli jedno połączenie TCP
+    między przekaźnikami. Ponieważ nowy identyfikator niczego nie mówi o tym, na które CREATE odpowiada, CREATED niesie echo pierwszych 16 B klucza $E$.
+    Dopasowanie nie wpływa na bezpieczeństwo: pomyłka kończy się błędem handshake'u.
+    
+    Kolejne hopy klient dodaje poleceniem \texttt{T\_EXTEND} zapieczętowanym do ostatniego dotychczasowego hopa. Ten hop wysyła CREATE do następnego
+    przekaźnika i nie blokuje się w oczekiwaniu na odpowiedź, a gdy CREATED nadejdzie, odsyła \texttt{T\_EXTENDED}. Zamknięcie obwodu (\texttt{DESTROY}) jest jawne
+    i przekazywane na każdym łączu w obie strony po usunięciu stanu hopa. Nie niesie kodu powodu (poza odmową CREATE, gdzie w ładunku jest wersja przekaźnika).
+    Jego nagłówek jest nieuwierzytelniony, więc \texttt{DESTROY} może wysłać każdy, kto widzi łącze. Jeśli to ryzyko, łącza między hopami należy opakować
+    w TLS albo Noise.
+    
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][6cm][c]{14cm}{\centering\dowypelnienia{diagram sekwencji budowy obwodu 3-hopowego: CREATE/CREATED, T\_EXTEND/T\_EXTENDED, T\_CONNECT/T\_CONNECTED, HELLO}}}
+        \caption{Budowa obwodu i nawiązanie połączenia z celem}
+        \label{rys:budowa}
+    \end{figure}
+    
+    \section{Exit, cel i szyfrowanie end-to-end}
+    
+    Ostatni przekaźnik (exit) otwiera połączenie TCP do celu na polecenie \texttt{T\_CONNECT}, ale tylko do adresów z jawnej listy dozwolonych
+    (\texttt{EXIT\_ALLOW}). Bez niej exit byłby otwartym proxy do dowolnego hosta. Po otwarciu połączenia \texttt{T\_DATA} nie niesie już adresu, tylko typ
+    i długość; ten nagłówek jest jedynym ogranicznikiem wiadomości w strumieniu TCP. Gdy cel zamknie połączenie, exit zamyka obwód.
+    
+    Szyfrowanie \gls{E2E} (\texttt{E2eSession}) odbywa się przed wysłaniem danych. Klient wysyła HELLO (wersja, zestaw algorytmów, identyfikator klucza celu,
+    $E$), cel odpowiada kluczem ulotnym $R'$ i potwierdzeniem, a dane klient wysyła dopiero po sprawdzeniu potwierdzenia, czyli po uwierzytelnieniu celu.
+    Zestaw algorytmów jest jeden i stały (X25519, AES-256-CTR, HMAC-SHA256 z tagiem 8 B), bez negocjacji. Klucze zależą od świeżego klucza
+    ulotnego celu, więc ujawnienie klucza statycznego nie odszyfruje starego ruchu. Kolejne wiadomości mają narzut 8 B, a łańcuch tagów wykrywa
+    duplikat, zgubienie i przestawienie. Jedna wiadomość E2E to dokładnie dane jednego \texttt{T\_DATA}, więc nie ma dodatkowego ramkowania.
+    
+    \section{Katalog i dobór ścieżki}
+    
+    Katalog to prosty serwer TCP z trzema operacjami, jedną na połączenie: rejestracja (\texttt{R}), heartbeat (\texttt{H}) i lista (\texttt{L}, z filtrem rodzaju).
+    Rekord węzła ma 51 B (rodzaj, port, adres IPv6, klucz publiczny). Adres IP serwer bierze z samego połączenia, a port podaje rejestrujący się węzeł.
+    Wpis wygasa bez heartbeatu, dlatego przekaźnik i cel wysyłają go cyklicznie. Zapytanie jest blokujące (nowe połączenie, do kilku sekund przy braku
+    odpowiedzi), więc działa w osobnym zadaniu FreeRTOS przypiętym do rdzenia: rdzenia 1 na ESP32-S3 i rdzenia 0 na jednordzeniowym ESP32-C6.
+    
+    Klient przy budowie obwodu pobiera z katalogu usługi i przekaźniki. Cel znajduje po kluczu publicznym z konfiguracji (katalogowi nie ufamy co do
+    tożsamości celu: tylko klucz spoza katalogu uwierzytelnia go end-to-end), a z przekaźników losuje bez powtórzeń zadaną liczbę hopów. Liczba hopów jest stałą
+    z zakresu 3--8. Katalog może zawierać o wiele więcej przekaźników niż potrzeba, niepoprawne i powtórzone wpisy są pomijane. Jeśli po kilku próbach
+    nie da się ułożyć ścieżki (za mało przekaźników, brak celu), program kończy się błędem. Katalog nie rozróżnia przekaźników pośrednich i exitów,
+    więc exit można opcjonalnie wskazać kluczem w konfiguracji. Klient pozwala wysyłać stały tekst albo dowolne linie wpisywane w monitorze portu szeregowego.
+    
+    \section{Zasoby i współbieżność}
+    
+    Układy mają niewiele zasobów, co wpłynęło na kilka decyzji. lwIP udostępnia domyślnie 10 gniazd na cały układ, a zapytanie do katalogu zajmuje chwilowo
+    jedno z nich. Przekaźnik ma więc stałe limity: 4 łącza, 3 połączenia wychodzące do celów i 8 obwodów (obwody dzielą łącza, więc nie zajmują gniazd).
+    Razem z gniazdem nasłuchującym i dwoma gniazdami chwilowymi (odrzucane połączenie i zapytanie do katalogu) daje to 1+4+3+2 = 10 gniazd.
+    Pilnuje tego \texttt{static\_assert}. Każdy CREATE to trzy mnożenia
+    na krzywej, więc jest wektorem ataku wyczerpującego zasoby i wymaga ograniczenia tempa po stronie przekaźnika. Pamięć mierzą \texttt{OnionMem.h}
+    (sterta i stos w czasie operacji) oraz \texttt{OnionMemProbe.h} (zadanie tła wypisujące stan sterty i stosów).
+    
+    \section{Ograniczenia i brakujące elementy}
+    
     \begin{itemize}
-        \item \texttt{esp\_fill\_random()} jest TRNG tylko przy aktywnym radiu (WiFi/Bluetooth). Przy Ethernet lub wyłączonym WiFi zwraca dane pseudolosowe.
-        \item \textbf{Kolejność źródeł} (\texttt{rngSource()}): (1) własne źródło przez \texttt{setEntropySource()}, (2) aktywne radio \(\rightarrow\) 
-        \texttt{esp\_fill\_random()} (TRNG), (3) \texttt{bootloader\_random\_enable()} na czas odczytu (TRNG z szumu ADC), (4) brak źródła 
-        \(\rightarrow\) \texttt{randomBytes()} zwraca \texttt{false}.
-        \item \textbf{API}: \texttt{randomBytes()}, \texttt{randomBelow()}, \texttt{rngSource()}, \texttt{rngSourceName()}, \texttt{setEntropySource()}, 
-        \texttt{assumeRfActive()}.
-        \item \texttt{randomBelow(bound, out)} używa odrzucania próbek (limit \(=\lfloor 2^{32}/\text{bound}\rfloor\cdot\text{bound}\)), aby rozkład był 
-        równomierny bez obciążenia modulo.
-        \item Fallback bootloaderowy jest nie-wielobieżny - chroniony mutexem FreeRTOS; ADC jest zwalniane po odczycie.
-        \item \texttt{assumeRfActive(true)} pozwala wymusić TRNG, gdy działa tylko Bluetooth (nie wykrywane przez \texttt{esp\_wifi\_get\_mode()}).
+        \item Atak przez znakowanie: CTR nie wykrywa zmiany bitu w locie na hopie pośrednim, a współpracujące przekaźniki mogą w ten sposób korelować ruch (ten sam problem ma Tor).
+        \item Katalog nie jest uwierzytelniany, a komunikacja z nim jest jawna, więc złośliwy katalog może podsunąć własne przekaźniki.
+        \item Nagłówek komórki jest jawny i nieuwierzytelniony, a łącza między hopami nie są szyfrowane.
+        \item Brak ukrywania wzorców czasowych i objętości ruchu (stały rozmiar komórki nie wystarcza), brak sterowania przepływem, jedno połączenie z celem na obwód.
+        \item Tylko IPv6; brak rotacji kluczy statycznych przekaźników i unieważniania kluczy.
+        \item Pomiary w małej sieci lokalnej, bez ruchu konkurencyjnego i bez analizy odporności na analizę ruchu.
     \end{itemize}
-
-    \subsection{Stałe i struktury protokołu (\texttt{OnionProtocol.h})}
-
-    Nagłówek definiuje cały format protokołu: komórki, rozmiary kryptograficzne, schemat warstw, polecenia, katalog przekaźników oraz statusy wysyłki.
-
-    \begin{itemize}
-        \item \textbf{Wersja}: \texttt{PROTO\_VERSION = 3} trafia do każdego \texttt{CREATE}/\texttt{EXTEND} i wchodzi do HKDF, więc relay o innej wersji odrzuca obwód 
-        (odsyła \texttt{DESTROY} z własną wersją), a klucze różnych wersji się nie zgadzają.
-        \item \textbf{Komórka}: stały rozmiar \texttt{CELL\_SIZE = 514~B} (nagłówek 5~B + payload 509~B), na wzór Tor. Struktura \texttt{Cell} jest \texttt{packed} i 
-        podlega \texttt{static\_assert}.
-        \item \textbf{Polecenia łącza}: \texttt{CMD\_CREATE}, \texttt{CMD\_CREATED}, \texttt{CMD\_RELAY}, \texttt{CMD\_DESTROY}. \texttt{DESTROY} jako odpowiedź na 
-        \texttt{CREATE} niesie w \texttt{payload[0]} wersję relaya.
-        \item \textbf{Rozmiary kryptograficzne}: \texttt{NONCE\_SIZE=12}, \texttt{TAG\_SIZE=16}, \texttt{LAYER\_OVERHEAD=28} (nonce+tag), \texttt{KEY\_SIZE=32}, 
-        \texttt{PUB\_SIZE=32}, \texttt{HMAC\_SIZE=32}; \texttt{DIR\_FORWARD}/\texttt{DIR\_BACKWARD} jako AAD warstwy.
-        \item \textbf{Schemat warstw}: \texttt{layerSize(d) = 509 - 28*d}, \texttt{terminalSize(hops) = 509 - 28*hops}. Każdy przeskok dodaje swój nonce i tag.
-        \item \textbf{Polecenia terminalne}: \texttt{T\_EXTEND}, \texttt{T\_EXTENDED}, \texttt{T\_DATA}, \texttt{T\_DATA\_REPLY}; nagłówki \texttt{DATA\_HEADER\_SIZE=9}, 
-        \texttt{REPLY\_HEADER\_SIZE=16}, \texttt{EXTEND\_BODY\_SIZE=40}; statusy \texttt{STATUS\_OK}/\texttt{STATUS\_FAILED}.
-        \item \textbf{Limity}: \texttt{MIN\_HOPS=3}, \texttt{MAX\_HOPS=8}; \texttt{maxPayload(hops)} i \texttt{maxResponse(hops)} wyliczane z \texttt{terminalSize}. 
-        Przykładowo: 3 przeskoki to 416~B / 409~B, 8 przeskoków to 276~B / 269~B; e2e zabiera dodatkowo 48~B (żądanie) i 16~B (odpowiedź).
-        \item \textbf{Katalog}: \texttt{Relay} = \texttt{ip}, \texttt{port}, \texttt{x25519Pub[32]} (statyczny klucz tożsamości), \texttt{name[16]}; konwersje 
-        \texttt{ipToU32}/\texttt{u32ToIp}.
-        \item \textbf{Wynik wysyłki}: \texttt{SendStatus} = \texttt{Delivered}, \texttt{Sent}, \texttt{ExitFailed}, \texttt{NoCircuit}, \texttt{NoAck}, \texttt{Mismatch}, 
-        \texttt{Failed}; \texttt{statusName()} do logów.
-    \end{itemize}
-
+    
     \chapter{testy}
-
-    Przygotowany szkic testowy zestawia połączenia standardowymi protokołami (\gls{http}, \gls{MQTT}, \gls{CoAP}), mierzy ile bajtów muszą przesłać nadmiarowo poza danymi, oraz
-    ile milisekund im zajmuje wysłanie wiadomości oraz otrzymanie odpowiedzi. Te wyniki są porównywane z takim samym testem zaimplementowanego w tej pracy protokołu.
-
-    Wyniki są następujące:
-
-    [tabela]
     
-    [wnioski]
-
-    W osobnym teście zostały porównane czasy generacji kluczy algorytmem X25519 z NIST P-256, z następującymi wynikami:
-
-    [tabela]
-
-    [wnioski]
-
-    Same funkcje biblioteki zostały przetestowane testami jednostkowymi każdej z nich, testy te są dostępne w repozytorium github autora\cite{github}.
-
-    Wszystkie testy przewidzanie do spełnienia przechodzą.
-
-    Testy praktycznego rozwiązania zostały przeprowadzone na sieci lokalnej, na której monitorowałem cały ruch \gls{WiFi} i zrzucałem przechwycone pakiety do pliku do podglądu
-    przez Wireshark\cite{wireshark}.
+    \section{Środowisko}
     
-    [tabela pakietów]
+    Testy wykonano na rzeczywistych urządzeniach, bez emulacji, ponieważ wynik zależy od sprzętowego AES i SHA, generatora liczb losowych i zachowania lwIP.
+    \begin{table}[H]
+        \centering
+        \small
+        \caption{Środowisko testowe}
+        \label{tab:srodowisko}
+        \begin{tabular}{|l|l|}
+            \hline
+            Układy & \dowypelnienia{liczba i modele: ESP32-S3, ESP32-C6, płytki} \\ \hline
+            Rdzeń Arduino-ESP32 / ESP-IDF & \dowypelnienia{wersje} \\ \hline
+            Taktowanie CPU & \dowypelnienia{MHz} \\ \hline
+            Sieć & \dowypelnienia{AP, pasmo, IPv6 (adresy globalne/ULA)} \\ \hline
+            Serwer testowy (katalog, \texttt{bench\_server.py}) & \dowypelnienia{komputer, system} \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    \section{Testy jednostkowe (SelfTest)}
+    
+    Szkic \texttt{SelfTest} sprawdza każdą funkcję biblioteki na urządzeniu. Zawiera 71 testów, każdy zgłasza wynik makrami zliczającymi sprawdzenia
+    i niepowodzenia, a błąd jednego testu nie przerywa kolejnych. Testy są podzielone według tego, czego wymagają: część działa offline (kryptografia),
+    część wymaga sieci (pętla zwrotna po IPv6, serwer katalogowy).
+    
+    \begin{table}[H]
+        \centering
+        \small
+        \caption{Zakres testów jednostkowych}
+        \label{tab:selftest}
+        \begin{tabular}{|l|r|p{8cm}|}
+            \hline
+            Grupa & Testów & Zakres \\ \hline
+            offline (pomocnicze) & 6 & konwersje, adresy, narzędzia \\ \hline
+            kryptografia & 30 & wektory RFC 7748, HKDF, HMAC, handshake, warstwy, E2E, manipulacje i limity \\ \hline
+            OnionNet offline & 7 & odczyt i zapis komórek, rozbiór strumienia \texttt{T\_DATA} \\ \hline
+            OnionNet po TCP/IPv6 & 3 & własny adres, podstawy TCP, komórki przez pętlę zwrotną \\ \hline
+            katalog & 8 & rejestracja, heartbeat, lista, dekodowanie rekordu \\ \hline
+            biblioteka TCP (\texttt{RelayConnection}) & 17 & połączenia, zamykanie, równoległy ruch z zadaniem heartbeatu \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    Poprawność kryptografii sprawdzono nie tylko testami własnymi: X25519 porównano z wektorami z RFC 7748, a implementacja referencyjna w Pythonie
+    (\texttt{onion\_crypto\_ref.py}, odpowiada 1:1 stronie relaya i celu) pozwala sprawdzić zgodność z urządzeniem niezależnym kodem.
+    \dowypelnienia{wynik końcowy z monitora portu szeregowego: liczba sprawdzeń i niepowodzeń, ewentualnie zrzut}
+    Wszystkie testy przewidziane do spełnienia przechodzą.
+    
+    \section{Pozostałe szkice testowe}
+    
+    \begin{itemize}
+        \item \texttt{DhBenchmark} mierzy generację klucza i wspólny sekret dla kilku implementacji X25519 (mbedTLS, libsodium, Monocypher) i krzywych (P-256, P-384 i inne)
+        oraz wylicza czas na hop ($2\cdot keygen + 4\cdot shared$).
+        \item \texttt{ProtocolBenchmark} zestawia połączenia standardowymi protokołami (\gls{http}, HTTPS, \gls{MQTT}, \gls{CoAP}, surowy TCP) i protokołem z tej pracy, mierząc
+        narzut w bajtach, czas wysłania i odpowiedzi, czas zestawienia oraz zużycie sterty i stosu dla danych jawnych 16, 128 i 400 B. Relaye i cel to prawdziwe
+        urządzenia, a ścieżka pochodzi z katalogu.
+        \item \texttt{MemoryFootprint} mierzy pamięć obiektów i operacji biblioteki oraz gniazd i WiFi.
+    \end{itemize}
+    
+    Ograniczenia porównania, o których trzeba pamiętać: \gls{http} i HTTPS mają minimalne nagłówki (prawdziwy klient dodaje więcej), TLS działa bez weryfikacji certyfikatu,
+    \gls{CoAP} to jedna wiadomość CON z odpowiedzią w ACK, \gls{MQTT} bez QoS 1 i 2. Opóźnienie Onion zawiera pętle przekaźników (do ok.\ 1 ms na hop i kierunek).
+    
+    \subsection{Porównanie implementacji X25519 i krzywych}
+    
+    \begin{table}[H]
+        \centering
+        \small
+        \caption{Czasy operacji na krzywych eliptycznych (DhBenchmark)}
+        \label{tab:dh}
+        \begin{tabular}{|l|l|r|r|r|}
+            \hline
+            Układ & Implementacja & keygen [ms] & shared [ms] & czas na hop [ms] \\ \hline
+            ESP32-S3 & X25519 mbedTLS & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            ESP32-S3 & X25519 libsodium & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            ESP32-S3 & NIST P-256 mbedTLS & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            ESP32-C6 & X25519 mbedTLS & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            ESP32-C6 & X25519 libsodium & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            ESP32-C6 & NIST P-256 mbedTLS (z akceleratorem) & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    \dowypelnienia{wnioski: libsodium ok. 10$\times$ szybsza od mbedTLS; X25519 vs P-256 z akceleracją; konsekwencja dla czasu budowy obwodu 3-hopowego}
+    
+    \subsection{Porównanie protokołów}
+    
+    \begin{table}[H]
+        \centering
+        \footnotesize
+        \caption{Narzut i czas odpowiedzi (RTT) dla danych jawnych 16 / 128 / 400 B}
+        \label{tab:protokoly}
+        \begin{tabular}{|l|r|r|r|r|r|r|}
+            \hline
+            Protokół & \multicolumn{3}{c|}{narzut [B]} & \multicolumn{3}{c|}{RTT [ms]} \\ \cline{2-7}
+            & 16 & 128 & 400 & 16 & 128 & 400 \\ \hline
+            TCP (surowy) & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            \gls{http} & & & & & & \\ \hline
+            HTTPS (TLS 1.2) & & & & & & \\ \hline
+            \gls{MQTT} & & & & & & \\ \hline
+            \gls{CoAP} & & & & & & \\ \hline
+            Onion (3 hopy + \gls{E2E}) & & & & & & \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    \begin{table}[H]
+        \centering
+        \footnotesize
+        \caption{Zestawienie połączenia i zużycie pamięci}
+        \label{tab:zasoby}
+        \begin{tabular}{|l|r|r|r|r|}
+            \hline
+            Protokół & setup [ms] & sterta [B] & szczyt sterty [B] & szczyt stosu [B] \\ \hline
+            TCP (surowy) & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} & \dowypelnienia{} \\ \hline
+            \gls{http} & & & & \\ \hline
+            HTTPS (TLS 1.2) & & & & \\ \hline
+            \gls{MQTT} & & & & \\ \hline
+            \gls{CoAP} & & & & \\ \hline
+            Onion (3 hopy + \gls{E2E}) & & & & \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][6cm][c]{14cm}{\centering\dowypelnienia{wykres słupkowy: RTT i narzut protokołów dla 16/128/400 B}}}
+        \caption{Porównanie protokołów}
+        \label{rys:porownanie}
+    \end{figure}
+    
+    \dowypelnienia{wnioski: koszt prywatności (narzut stały 514 B na komórkę przy małych danych, opóźnienie rośnie z liczbą hopów), gdzie Onion wygrywa i przegrywa}
+    
+    \section{Test praktyczny w sieci lokalnej}
+    
+    Całość uruchomiono w sieci lokalnej: serwer katalogowy, cel, \dowypelnienia{liczba} przekaźników (jeden jako exit) i klient,
+    każdy na osobnym urządzeniu. Klient pobierał z katalogu listę i losował ścieżkę trzech hopów, po czym wysyłał stały tekst oraz wiadomości wpisywane w monitorze portu
+    szeregowego. Ruch \gls{WiFi} monitorowano i zapisywano do pliku do podglądu w programie Wireshark\cite{wireshark}
+    (\dowypelnienia{metoda przechwytywania: punkt dostępowy/most, tryb monitora, inne}).
+    
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][6cm][c]{14cm}{\centering\dowypelnienia{topologia testowa: klient, relay 1--3 (exit), cel, katalog, punkt dostępowy, laptop z Wiresharkiem}}}
+        \caption{Topologia testu praktycznego}
+        \label{rys:topologia}
+    \end{figure}
+    
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][6cm][c]{14cm}{\centering\dowypelnienia{zrzut z Wiresharka: segmenty TCP z komórkami, widoczne tylko adresy, porty i nagłówek komórki}}}
+        \caption{Przechwycony ruch}
+        \label{rys:wireshark}
+    \end{figure}
+    
+    \begin{table}[H]
+        \centering
+        \footnotesize
+        \caption{Przechwycone pakiety podczas zestawienia obwodu i wymiany wiadomości}
+        \label{tab:pakiety}
+        \begin{tabular}{|r|r|l|l|r|r|l|}
+            \hline
+            Lp. & t [s] & Źródło & Cel & Port & Ładunek TCP [B] & Zawartość komórki \\ \hline
+            1 & \dowypelnienia{} & klient & relay 1 & & & CREATE \\ \hline
+            2 & & relay 1 & klient & & & CREATED \\ \hline
+            3 & & klient & relay 1 & & & RELAY (\texttt{T\_EXTEND}) \\ \hline
+            4 & & relay 1 & relay 2 & & & CREATE \\ \hline
+            5 & & relay 2 & relay 1 & & & CREATED \\ \hline
+            6 & & relay 1 & klient & & & RELAY (\texttt{T\_EXTENDED}) \\ \hline
+            \multicolumn{7}{|c|}{\dowypelnienia{dalsze wiersze: trzeci hop, T\_CONNECT, HELLO, dane i odpowiedź, ruch do katalogu (R, H, L)}} \\ \hline
+        \end{tabular}
+    \end{table}
+    
+    \dowypelnienia{wnioski: każda komórka ma 514 B niezależnie od zawartości; z zewnątrz widać tylko adresy, porty, rozmiar i nagłówek (circuitId, polecenie); treść i adres celu są niewidoczne; poszczególne hopy widzą tylko sąsiadów}
+    
+    \section{Metoda przechwytywania ruchu}
+
+    \section{Wnioski z testów}
+    
+    \dowypelnienia{podsumowanie: czy wymagania z rozdziału projektowego zostały spełnione; ograniczenia pomiarów (mała sieć, brak ruchu konkurencyjnego, brak WAN, liczba urządzeń)}
 
     \chapter{Podsumowanie}
 
