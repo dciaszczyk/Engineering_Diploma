@@ -10,7 +10,7 @@ enum class Err : int8_t {
     Ok            = 0,
     BadArg        = -1,   // zły argument / za długie dane
     Rng           = -2,   // brak entropii
-    Crypto        = -3,   // błąd kryptografii (np. punkt niskiego rzędu)
+    Crypto        = -3,   // błąd mbedTLS (np. punkt niskiego rzędu)
     Auth          = -4,   // zły digest / tag: komórka lub wiadomość zmieniona, zduplikowana, zgubiona
     BadState      = -5,   // wywołanie w złej kolejności
     Limit         = -6,   // limit komórek/wiadomości na sesję: zbuduj nową sesję

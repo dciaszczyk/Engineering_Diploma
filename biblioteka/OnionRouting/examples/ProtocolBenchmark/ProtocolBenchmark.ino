@@ -16,24 +16,21 @@
 #include <OnionCircuit.h>
 #include <OnionSeal.h>
 #include <OnionMem.h>
+#include <OnionDirectory.h>
 
 // ===== KONFIGURACJA =====
-const char*    WIFI_SSID = "twoja-siec";
-const char*    WIFI_PASS = "twoje-haslo";
-const char*    SERVER_IP = "2001:db8::10";                    // komputer z bench_server.py (adres IPv6)
+const char* WIFI_SSID     = "MojaSiec";
+const char* WIFI_PASSWORD = "MojeHaslo123";
+const char*    SERVER_IP = "2001:db8:0:6::1";                    // komputer z bench_server.py 
 const uint16_t PORT_TCP = 7001, PORT_HTTP = 7002, PORT_HTTPS = 7003, PORT_MQTT = 7004, PORT_COAP = 7005;
 const char*    TLS_CA_PEM = "";                               // certyfikat serwera (PEM) do weryfikacji; pusty = bez weryfikacji
 
-// OnionRouting: ta sama konfiguracja co w OnionClient (3 relaye, ostatni jako exit, oraz OnionService).
-struct RelayCfg { const char* ip; uint16_t port; const char* pubHex; };
-const RelayCfg PATH[] = {
-    { "2001:db8::11", 9001, "0000000000000000000000000000000000000000000000000000000000000000" },
-    { "2001:db8::12", 9001, "0000000000000000000000000000000000000000000000000000000000000000" },
-    { "2001:db8::13", 9001, "0000000000000000000000000000000000000000000000000000000000000000" },
-};
-const char*    SERVICE_IP      = "2001:db8::50";
-const uint16_t SERVICE_PORT    = 9200;
-const char*    SERVICE_PUB_HEX = "0000000000000000000000000000000000000000000000000000000000000000";
+// OnionRouting: ta sama konfiguracja co w OnionClient. Relaye i adres celu pochodzą z katalogu.
+const char*    DIRECTORY_HOST = "2001:db8:0:6::1";               // serwer katalogowy
+const uint16_t DIRECTORY_PORT = DIRECTORY_DEFAULT_PORT;
+const uint8_t  HOPS = 3;                                      // relayów w obwodzie z exitem (onion::MIN_HOPS..MAX_HOPS)
+const char*    SERVICE_PUB_HEX = "0000000000000000000000000000000000000000000000000000000000000000";   // klucz OnionService
+const char*    EXIT_PUB_HEX    = "";                          // klucz relaya-exitu (ostatni hop); pusty = ostatni hop losowy
 
 // Które protokoły mierzyć.
 const bool RUN_TCP = true, RUN_HTTP = true, RUN_HTTPS = true, RUN_MQTT = true, RUN_COAP = true, RUN_ONION = true;
@@ -47,6 +44,7 @@ const uint32_t TIMEOUT_MS = 8000;
 const int NSIZES = sizeof(SIZES) / sizeof(SIZES[0]);
 const int MAXSIZES = 4;
 static_assert(sizeof(SIZES) / sizeof(SIZES[0]) <= MAXSIZES, "zwiększ MAXSIZES");
+static_assert(HOPS >= onion::MIN_HOPS && HOPS <= onion::MAX_HOPS, "HOPS poza zakresem onion::MIN_HOPS..MAX_HOPS");
 
 struct Stats {
     int    n = 0;
@@ -391,7 +389,24 @@ static onion::E2eSession*    ocE2e = nullptr;
 static onion::Tcp            ocLink;
 static onion::CellRx         ocRx;
 static uint32_t              ocId = 0;
-static uint8_t               ocAddr[3][16], ocPub[3][32], ocSvcAddr[16], ocSvcPub[32];
+static onion::DirectoryPath  ocPath;                        // ścieżka z katalogu (wypełniana w setup(), przed pomiarami)
+static uint8_t               ocSvcPub[32], ocExitPub[32];
+static bool                  ocExitPinned = false, ocPathReady = false;
+static DirectoryServer       ocDirectory;
+static char                  onionName[32] = "OnionRouting";   // z liczbą hopów, ustawiane w setup()
+
+// Konfiguracja Onion + wybór ścieżki z katalogu. Poza taskiem pomiarowym, żeby zapytania do katalogu nie wchodziły w pomiary.
+// Błąd wyłącza tylko pomiar Onion (pozostałe protokoły działają dalej).
+static void onionPrepare() {
+    snprintf(onionName, sizeof(onionName), "OnionRouting (%u %s)", (unsigned)HOPS, HOPS < 5 ? "hopy" : "hopów");
+    if (!onion::hexToBytes(SERVICE_PUB_HEX, ocSvcPub, 32) || onion::isZeroKey(ocSvcPub)) { Serial.println("Onion: uzupełnij SERVICE_PUB_HEX"); return; }
+    ocExitPinned = EXIT_PUB_HEX[0] != '\0';
+    if (ocExitPinned && (!onion::hexToBytes(EXIT_PUB_HEX, ocExitPub, 32) || onion::isZeroKey(ocExitPub))) { Serial.println("Onion: zły EXIT_PUB_HEX"); return; }
+    if (!ocDirectory.set(DIRECTORY_HOST, DIRECTORY_PORT)) { Serial.println("Onion: zły DIRECTORY_HOST (wymagany literał IPv6)"); return; }
+    const char* err = onion::directoryChoosePath(ocDirectory, ocSvcPub, ocExitPinned ? ocExitPub : nullptr, HOPS, ocPath);
+    if (err) { Serial.printf("Onion: BŁĄD ścieżki z katalogu: %s. Pomiar Onion pominięty.\n", err); return; }
+    ocPathReady = true;
+}
 
 static bool ocWrite(uint32_t id, uint8_t cmd, const uint8_t* pl) {
     if (!onion::cellWrite(ocLink, id, cmd, pl)) return false;
@@ -444,16 +459,11 @@ static void ocTeardown() {
 }
 
 static bool ocSetup() {
-    for (int i = 0; i < 3; i++)
-        if (!onion::parseIPv6(PATH[i].ip, ocAddr[i]) || !onion::hexToBytes(PATH[i].pubHex, ocPub[i], 32)) { Serial.println("  Onion: zła konfiguracja relaya"); return false; }
-    if (!onion::parseIPv6(SERVICE_IP, ocSvcAddr) || !onion::hexToBytes(SERVICE_PUB_HEX, ocSvcPub, 32)) { Serial.println("  Onion: zła konfiguracja celu"); return false; }
-    uint8_t zero = 0;
-    for (int i = 0; i < 32; i++) zero |= ocPub[0][i] | ocSvcPub[i];
-    if (!zero) { Serial.println("  Onion: uzupełnij klucze publiczne relaya i celu"); return false; }
+    if (!ocPathReady) { Serial.println("  Onion: brak ścieżki z katalogu"); return false; }
 
     ocCircuit = new onion::ClientCircuit();
     ocE2e = new onion::E2eSession();
-    if (!ocLink.openTo(ocAddr[0], PATH[0].port, 3000)) return false;
+    if (!ocLink.openTo(ocPath.hopAddr[0], ocPath.hopPort[0], 3000)) return false;
 
     // hop 0: CREATE (id przydziela relay)
     onion::Handshake hs;
@@ -463,31 +473,31 @@ static bool ocSetup() {
     onion::makeCreatePayload(hs.pub, pl);
     if (!ocWrite(0, onion::CMD_CREATE, pl) || !ocWait()) return false;
     if (ocRx.cell.command != onion::CMD_CREATED || ocRx.cell.circuitId == 0 || !onion::createdMatches(ocRx.cell.payload, hs.pub) ||
-        !hs.finish(onion::PROTO_VERSION, ocPub[0], ocRx.cell.payload, ocRx.cell.payload + 32, &k)) return false;
+        !hs.finish(onion::PROTO_VERSION, ocPath.hopPub[0], ocRx.cell.payload, ocRx.cell.payload + 32, &k)) return false;
     ocId = ocRx.cell.circuitId;
     ocCircuit->addHop(&k);
 
-    for (uint8_t i = 1; i < 3; i++) {                           // EXTEND przez ostatni dotychczasowy hop
+    for (uint8_t i = 1; i < HOPS; i++) {                           // EXTEND przez ostatni dotychczasowy hop
         onion::Handshake h;
         if (!h.start()) return false;
         uint8_t body[onion::EXTEND_BODY_SIZE];
         body[0] = onion::T_EXTEND;
-        memcpy(body + 1, ocAddr[i], onion::ADDR_SIZE);
-        onion::putBe16(body + 1 + onion::ADDR_SIZE, PATH[i].port);
+        memcpy(body + 1, ocPath.hopAddr[i], onion::ADDR_SIZE);
+        onion::putBe16(body + 1 + onion::ADDR_SIZE, ocPath.hopPort[i]);
         body[1 + onion::ADDR_SIZE + 2] = onion::PROTO_VERSION;
         memcpy(body + 1 + onion::ADDR_SIZE + 3, h.pub, 32);
         uint8_t origin, reply[onion::TERMINAL_SIZE];
         if (!ocSendBody(i - 1, body, sizeof(body)) || !ocRecvBody(&origin, reply) || origin != i - 1 || reply[0] != onion::T_EXTENDED) return false;
-        if (!h.finish(onion::PROTO_VERSION, ocPub[i], reply + 1, reply + 33, &k)) return false;
+        if (!h.finish(onion::PROTO_VERSION, ocPath.hopPub[i], reply + 1, reply + 33, &k)) return false;
         ocCircuit->addHop(&k);
     }
 
     // połączenie exitu z celem
     uint8_t cb[onion::CONNECT_BODY_SIZE], origin, reply[onion::TERMINAL_SIZE];
     cb[0] = onion::T_CONNECT;
-    memcpy(cb + 1, ocSvcAddr, onion::ADDR_SIZE);
-    onion::putBe16(cb + 1 + onion::ADDR_SIZE, SERVICE_PORT);
-    if (!ocSendBody(2, cb, sizeof(cb)) || !ocRecvBody(&origin, reply) || origin != 2 || reply[0] != onion::T_CONNECTED || reply[1] != onion::STATUS_OK) return false;
+    memcpy(cb + 1, ocPath.svcAddr, onion::ADDR_SIZE);
+    onion::putBe16(cb + 1 + onion::ADDR_SIZE, ocPath.svcPort);
+    if (!ocSendBody(HOPS - 1, cb, sizeof(cb)) || !ocRecvBody(&origin, reply) || origin != HOPS - 1 || reply[0] != onion::T_CONNECTED || reply[1] != onion::STATUS_OK) return false;
 
     // wymiana kluczy e2e: HELLO -> odpowiedź
     uint8_t hello[onion::E2E_HELLO_SIZE], rep[onion::MAX_DATA_SIZE];
@@ -555,7 +565,7 @@ static const Proto PROTOS[] = {
     { "HTTPS (TLS 1.2)",         tlsSetup,   httpsEchoTls,      tlsTeardown },
     { "MQTT 3.1.1 (QoS 0)",      mqttSetup,  mqttEcho,          mqttTeardown },
     { "CoAP (UDP, CON)",         coapSetup,  coapEcho,          coapTeardown },
-    { "OnionRouting (3 hopy)",   ocSetup,    ocEcho,            ocTeardown },
+    { onionName,                  ocSetup,    ocEcho,            ocTeardown },
 };
 static const bool* const ENABLED[] = { &RUN_TCP, &RUN_HTTP, &RUN_HTTPS, &RUN_MQTT, &RUN_COAP, &RUN_ONION };
 static const int NPROTOS = sizeof(PROTOS) / sizeof(PROTOS[0]);
@@ -601,6 +611,7 @@ void setup() {
     if (!onion::wifiConnect(WIFI_SSID, WIFI_PASS, 30000)) { Serial.println("brak WiFi / adresu IPv6"); return; }
     if (onion::rngSource() == onion::RngSource::None) { Serial.println("brak źródła entropii"); return; }
     if (!onion::parseIPv6(SERVER_IP, serverAddr)) { Serial.println("zły SERVER_IP"); return; }
+    if (RUN_ONION) onionPrepare();                           // katalog: przed pomiarami (nie wchodzi w czas ani pamięć)
     Serial.printf("sterta: wolne=%u blok=%u | TLS: %s\n", (unsigned)onion::heapFree(), (unsigned)onion::heapLargest(),
                   TLS_CA_PEM[0] ? "z weryfikacją certyfikatu" : "BEZ weryfikacji certyfikatu");
 

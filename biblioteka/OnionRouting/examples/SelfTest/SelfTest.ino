@@ -20,14 +20,14 @@
   const BaseType_t HB_CORE = 1;
 #endif
 
-const char* WIFI_SSID     = "iprivate-4";
-const char* WIFI_PASSWORD = "Tciaszczyk1980";
-const char*    DIRECTORY_HOST = "2a01:110f:53e1:7edf:e2a8:46e7:810c:1a79";
+const char* WIFI_SSID     = "MojaSiec";
+const char* WIFI_PASSWORD = "MojeHaslo123";
+const char*    DIRECTORY_HOST = "2001:fd8:0:6::1";
 const uint16_t DIRECTORY_PORT = 8080;
 static DirectoryServer DIRECTORY;                  // ustawiany w setup()
 
 // Miniserwer testowy TCP: python3 tcp_test_server.py 9100  (na tym samym hoście co katalog)
-const char*    TCP_TEST_HOST = "2a01:110f:53e1:7edf:e2a8:46e7:810c:1a79";
+const char*    TCP_TEST_HOST = "2001:fd8:0:6::1";
 const uint16_t TCP_TEST_PORT = 9100;
 
 const uint8_t KEY_A[32] = { 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,

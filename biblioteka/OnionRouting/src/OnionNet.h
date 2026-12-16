@@ -139,6 +139,19 @@ public:
         return true;
     }
 
+    // Czeka do `timeoutMs` na dane do odczytu albo zamknięcie przez drugą stronę (bez aktywnego odpytywania,
+    // więc bez kwantyzacji opóźnienia do 1 ms). true = można czytać (readBytes zwróci dane albo -1).
+    bool waitReadable(uint32_t timeoutMs) {
+        if (fd_ < 0) return false;
+        fd_set rf;
+        FD_ZERO(&rf);
+        FD_SET(fd_, &rf);
+        struct timeval tv;
+        tv.tv_sec  = timeoutMs / 1000;
+        tv.tv_usec = (timeoutMs % 1000) * 1000;
+        return lwip_select(fd_ + 1, &rf, nullptr, nullptr, &tv) > 0;
+    }
+
     // Bajty gotowe do odczytu bez czekania.
     int available() {
         if (fd_ < 0) return 0;
@@ -272,14 +285,16 @@ inline int cellPoll(Tcp& c, CellRx& rx) {
     return rx.have == CELL_SIZE ? 1 : 0;
 }
 
-// Czeka na pełną komórkę (blokująco, z limitem czasu).
+// Czeka na pełną komórkę (blokująco, z limitem czasu; uśpione na select(), nie na delay()).
 inline bool cellWait(Tcp& c, CellRx& rx, uint32_t timeoutMs) {
     uint32_t t0 = millis();
     for (;;) {
         int r = cellPoll(c, rx);
         if (r == 1) return true;
-        if (r < 0 || millis() - t0 > timeoutMs) return false;
-        delay(1);
+        uint32_t el = millis() - t0;
+        if (r < 0 || el > timeoutMs) return false;
+        uint32_t left = timeoutMs - el;
+        c.waitReadable(left < 20 ? left : 20);
     }
 }
 

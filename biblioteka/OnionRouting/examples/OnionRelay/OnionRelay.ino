@@ -7,25 +7,40 @@
 //   RELAY dla nas       -> T_EXTEND (łączy się z następnym relayem albo używa już otwartego łącza do niego),
 //                          a jako exit: T_CONNECT (otwiera połączenie do celu) i T_DATA (rekord na to połączenie)
 //   RELAY z następnego  -> dokłada warstwę i oddaje klientowi
-// Każdy błąd kryptograficzny = DESTROY obwodu (patrz INTEGRATION.md). Przerwanie łącza zamyka wszystkie jego obwody.
+// Każdy błąd kryptograficzny = DESTROY obwodu (patrz README.md). Przerwanie łącza zamyka wszystkie jego obwody.
 //
 // Odpowiedź CREATED na łączu wychodzącym dopasowuje się do oczekującego obwodu po echu pierwszych 16 B klucza E,
 // bo nowe id nic nie mówi o tym, na który CREATE odpowiada. DESTROY z id = 0 (odmowa CREATE: zła wersja, limit)
 // kończy najstarsze oczekujące rozszerzanie na tym łączu.
 //
-// Przy pierwszym uruchomieniu relay tworzy klucz statyczny, zapisuje go w NVS i wypisuje klucz publiczny
-// (64 znaki hex): wklej go do konfiguracji klienta.
+// Przy pierwszym uruchomieniu relay tworzy klucz statyczny i zapisuje go w NVS.
+//
+// Katalog: relay rejestruje się w serwerze katalogowym (RelayDirectory) jako NodeKind::Relay i co
+// DIRECTORY_HEARTBEAT_MS wysyła heartbeat (bez niego serwer wypisuje węzeł z listy). Heartbeat jest blokujący,
+// więc działa w osobnym tasku przypiętym do rdzenia HB_CORE (patrz OnionDirectory.h). Klient pobiera z katalogu
+// listę relayów i sam wybiera z niej ścieżkę, więc klucza nie trzeba już wklejać ręcznie.
+//
+// Limit gniazd (lwIP, domyślnie 10 na cały układ): 1 nasłuchujące + MAX_LINKS łączy + MAX_EXIT_CONNS połączeń do celów
+// to stałe zajęcie; do tego chwilowo 1 gniazdo na odrzucane połączenie (brak wolnego łącza) i 1 na zapytanie do katalogu.
+// static_assert niżej pilnuje, żeby suma mieściła się w limicie. Nie zwiększaj MAX_LINKS bez podniesienia
+// CONFIG_LWIP_MAX_SOCKETS (w Arduino: wymaga własnego buildu rdzenia), bo heartbeat zacznie zawodzić i katalog usunie węzeł.
 //
 // Uproszczenia przykładu: otwarcie nowego połączenia (do następnego relaya albo do celu) i zapis do zatkanego gniazda
 // są blokujące (do kilku sekund), w tym czasie pozostałe obwody czekają.
 #include <WiFi.h>
 #include <OnionNet.h>
 #include <OnionCircuit.h>
+#include <OnionDirectory.h>
 
 // ===== KONFIGURACJA =====
-const char*    WIFI_SSID   = "twoja-siec";
-const char*    WIFI_PASS   = "twoje-haslo";
+const char* WIFI_SSID     = "MojaSiec";
+const char* WIFI_PASSWORD = "MojeHaslo123";
 const uint16_t LISTEN_PORT = 9001;
+
+// Serwer katalogowy: literał IPv6. Heartbeat musi być częstszy niż czas życia wpisu na serwerze (server/app/relay_list.py).
+const char*    DIRECTORY_HOST = "2001:fd8:0:6::1";
+const uint16_t DIRECTORY_PORT = 8080;
+const uint32_t DIRECTORY_HEARTBEAT_MS = 30000;
 
 // Exit: relay, który ma być OSTATNIM hopem, łączy się z celem. Domyślnie wyłączone, a nawet po włączeniu
 // wolno mu łączyć się wyłącznie z celami z tej listy (inaczej byłby otwartym proxy do Twojej sieci).
@@ -39,11 +54,14 @@ const uint32_t CONNECT_TIMEOUT_MS = 3000;
 const uint32_t EXTEND_TIMEOUT_MS  = 6000;     // tyle czeka na CREATED od następnego hopa
 const uint32_t IDLE_TIMEOUT_MS    = 120000;   // obwód bez ruchu jest zamykany
 const uint32_t LINK_IDLE_MS       = 10000;    // łącze bez żadnego obwodu jest zamykane
-// lwIP ma domyślnie 10 gniazd: 1 nasłuchujące + MAX_LINKS łączy + MAX_EXIT_CONNS połączeń do celów = 9.
-const uint8_t  MAX_LINKS          = 5;
+// Limity jednoczesnych połączeń (patrz uwaga o gniazdach na górze pliku).
+const uint8_t  MAX_LINKS          = 4;
 const uint8_t  MAX_CIRCUITS       = 8;
 const uint8_t  MAX_EXIT_CONNS     = 3;
 // ========================
+
+// 1 nasłuchujące + łącza + połączenia do celów + 2 gniazda chwilowe (odrzucane połączenie, zapytanie do katalogu).
+static_assert(1 + MAX_LINKS + MAX_EXIT_CONNS + 2 <= onion::LWIP_SOCKETS, "za dużo jednoczesnych połączeń na limit gniazd lwIP");
 
 const uint8_t EXIT_ALLOW_N = sizeof(EXIT_ALLOW) / sizeof(EXIT_ALLOW[0]);
 
@@ -78,6 +96,9 @@ static onion::TcpListener listener;
 static uint8_t            staticPriv[32], staticPub[32];
 static uint8_t            exitAllowIp[EXIT_ALLOW_N][16];
 static uint32_t           lastCreateMs = 0;
+static DirectoryServer    DIRECTORY;
+static DirectoryClient*   dirClient = nullptr;
+static onion::DirectoryHeartbeat dirHb;
 
 // ---- łącza i obwody: podstawy ----
 
@@ -388,6 +409,17 @@ void setup() {
     onion::bytesToHex(staticPub, 32, hex);
     Serial.printf("[relay] adres [%s]:%u, exit: %s\n", addr, LISTEN_PORT, EXIT_ENABLED ? "TAK" : "nie");
     Serial.printf("[relay] public key: %s\n", hex);
+
+    // Katalog: port już nasłuchuje, więc po rejestracji klienci mogą się od razu łączyć.
+    if (!DIRECTORY.set(DIRECTORY_HOST, DIRECTORY_PORT)) { Serial.println("[relay] zły DIRECTORY_HOST (wymagany literał IPv6), stop"); while (true) delay(1000); }
+    dirClient = new DirectoryClient(DIRECTORY, NodeKind::Relay, LISTEN_PORT, staticPub, DIRECTORY_HEARTBEAT_MS);
+    if (dirClient->registerNow()) {
+        Serial.printf("[relay] katalog: zarejestrowany, adres widziany przez serwer: %s (własny: %s)\n",
+                      dirClient->addressSeenByServer().toString().c_str(), addr);
+    } else {
+        Serial.println("[relay] katalog: rejestracja nieudana, task heartbeatu będzie ponawiał");   // relay działa, ale klienci go nie znajdą
+    }
+    if (!onion::startDirectoryHeartbeat(dirHb, *dirClient, "relay")) { Serial.println("[relay] nie można uruchomić taska heartbeatu, stop"); while (true) delay(1000); }
 }
 
 void loop() {

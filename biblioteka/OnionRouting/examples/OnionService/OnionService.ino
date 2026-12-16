@@ -7,18 +7,34 @@
 // potem idą dane: każda wiadomość ma narzut 8 B (tag). Jedno połączenie = jedna sesja e2e.
 //
 // Przy pierwszym uruchomieniu cel tworzy klucz statyczny, zapisuje go w NVS i wypisuje klucz publiczny
-// (64 znaki hex): wklej go do konfiguracji klienta (SERVICE_PUB_HEX).
+// (64 znaki hex): wklej go do konfiguracji klienta (SERVICE_PUB_HEX). Klucz serwisu klient MUSI znać z zewnątrz
+// (to on uwierzytelnia cel end-to-end), katalog służy tylko do znalezienia jego adresu.
+//
+// Katalog: cel rejestruje się w serwerze katalogowym (RelayDirectory) jako NodeKind::Service i co
+// DIRECTORY_HEARTBEAT_MS wysyła heartbeat z osobnego taska przypiętego do rdzenia HB_CORE (patrz OnionDirectory.h):
+// heartbeat jest blokujący i nie może zatrzymywać obsługi połączeń.
+//
+// Limit gniazd (lwIP, domyślnie 10 na cały układ): 1 nasłuchujące + MAX_CONNS połączeń od exitów, a chwilowo jeszcze
+// 1 na odrzucane połączenie i 1 na zapytanie do katalogu. static_assert niżej pilnuje limitu.
 #include <WiFi.h>
 #include <OnionNet.h>
 #include <OnionSeal.h>
+#include <OnionDirectory.h>
 
 // ===== KONFIGURACJA =====
-const char*    WIFI_SSID    = "twoja-siec";
-const char*    WIFI_PASS    = "twoje-haslo";
+const char* WIFI_SSID     = "MojaSiec";
+const char* WIFI_PASSWORD = "MojeHaslo123";
 const uint16_t LISTEN_PORT  = 9200;
-const uint8_t  MAX_CONNS    = 4;          // lwIP ma domyślnie 10 gniazd (1 nasłuchujące + 1 na połączenie)
+const uint8_t  MAX_CONNS    = 4;          // jednoczesne połączenia od exitów
 const uint32_t IDLE_TIMEOUT_MS = 120000;
+
+// Serwer katalogowy: literał IPv6. Heartbeat musi być częstszy niż czas życia wpisu na serwerze (server/app/relay_list.py).
+const char*    DIRECTORY_HOST = "2001:fd8:0:6::1";
+const uint16_t DIRECTORY_PORT = DIRECTORY_DEFAULT_PORT;
+const uint32_t DIRECTORY_HEARTBEAT_MS = 30000;
 // ========================
+
+static_assert(1 + MAX_CONNS + 2 <= onion::LWIP_SOCKETS, "za dużo jednoczesnych połączeń na limit gniazd lwIP");
 
 struct Conn {
     onion::Tcp          c;
@@ -32,6 +48,9 @@ struct Conn {
 static Conn               conns[MAX_CONNS];
 static onion::TcpListener listener;
 static uint8_t            staticPriv[32], staticPub[32];
+static DirectoryServer    DIRECTORY;
+static DirectoryClient*   dirClient = nullptr;
+static onion::DirectoryHeartbeat dirHb;
 
 // bufory robocze (statyczne, żeby nie obciążać stosu)
 static uint8_t gPlain[onion::MAX_DATA_SIZE];
@@ -121,6 +140,17 @@ void setup() {
     onion::bytesToHex(staticPub, 32, hex);
     Serial.printf("[service] adres [%s]:%u\n", addr, LISTEN_PORT);
     Serial.printf("[service] public key: %s\n", hex);
+
+    // Katalog: port już nasłuchuje, więc po rejestracji exit może się od razu łączyć.
+    if (!DIRECTORY.set(DIRECTORY_HOST, DIRECTORY_PORT)) { Serial.println("[service] zły DIRECTORY_HOST (wymagany literał IPv6), stop"); while (true) delay(1000); }
+    dirClient = new DirectoryClient(DIRECTORY, NodeKind::Service, LISTEN_PORT, staticPub, DIRECTORY_HEARTBEAT_MS);
+    if (dirClient->registerNow()) {
+        Serial.printf("[service] katalog: zarejestrowany, adres widziany przez serwer: %s (własny: %s)\n",
+                      dirClient->addressSeenByServer().toString().c_str(), addr);
+    } else {
+        Serial.println("[service] katalog: rejestracja nieudana, task heartbeatu będzie ponawiał");
+    }
+    if (!onion::startDirectoryHeartbeat(dirHb, *dirClient, "service")) { Serial.println("[service] nie można uruchomić taska heartbeatu, stop"); while (true) delay(1000); }
 }
 
 void loop() {

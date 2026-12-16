@@ -1,5 +1,5 @@
 // Stałe i struktury protokołu v5: format komórki, rozmiary kryptograficzne, polecenia.
-// Instrukcja dla warstwy transportowej: INTEGRATION.md.
+// Instrukcja dla warstwy transportowej: README.md.
 #pragma once
 #include <Arduino.h>
 

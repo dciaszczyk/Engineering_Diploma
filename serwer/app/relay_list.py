@@ -31,7 +31,7 @@ import time
 
 PORT = int(os.getenv("PORT", "8080"))
 TTL = int(os.getenv("TTL", "300"))
-CLEANUP_INTERVAL = int(os.getenv("CLEANUP_INTERVAL", "30"))
+CLEANUP_INTERVAL = int(os.getenv("CLEANUP_INTERVAL", "60"))
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "5"))   # czas na dostarczenie całego zapytania
 MAX_NODES = int(os.getenv("MAX_NODES", "1000"))
 
