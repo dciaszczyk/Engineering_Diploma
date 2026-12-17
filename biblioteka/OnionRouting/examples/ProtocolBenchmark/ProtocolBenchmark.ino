@@ -20,8 +20,6 @@
 #include <lwip/sockets.h>
 #include <lwip/netdb.h>
 
-//forward declare
-
 struct Proto;
 
 // ===== KONFIGURACJA =====
@@ -72,24 +70,6 @@ static bool installByteCounters() {
     netif_default->input = hookInput;
     return true;
 }
-
-// ---- pomiar ----
-
-struct Proto {
-    const char* name;
-    bool        enabled;
-    bool      (*open)();
-    bool      (*echo)(const uint8_t* msg, size_t n);
-    void      (*close)();
-};
-
-static const Proto PROTOS[] = {
-    { "TCP (surowy echo)",     RUN_TCP,   tcpOpen,   tcpEcho,   tcpClose   },
-    { "HTTP/1.1 (keep-alive)", RUN_HTTP,  httpOpen,  httpEcho,  httpClose  },
-    { "HTTPS (TLS)",           RUN_HTTPS, httpsOpen, httpEcho,  httpsClose },
-    { "MQTT 3.1.1 (QoS 0)",    RUN_MQTT,  mqttOpen,  mqttEcho,  mqttClose  },
-    { "CoAP (UDP, CON)",       RUN_COAP,  coapOpen,  coapEcho,  coapClose  },
-};
 
 // ---- klienci ----
 
@@ -218,6 +198,24 @@ static bool coapEcho(const uint8_t* m, size_t n) {
 }
 
 static void coapClose() { if (udpFd >= 0) { lwip_close(udpFd); udpFd = -1; } }
+
+// ---- pomiar ----
+
+struct Proto {
+    const char* name;
+    bool        enabled;
+    bool      (*open)();
+    bool      (*echo)(const uint8_t* msg, size_t n);
+    void      (*close)();
+};
+
+static const Proto PROTOS[] = {
+    { "TCP (surowy echo)",     RUN_TCP,   tcpOpen,   tcpEcho,   tcpClose   },
+    { "HTTP/1.1 (keep-alive)", RUN_HTTP,  httpOpen,  httpEcho,  httpClose  },
+    { "HTTPS (TLS)",           RUN_HTTPS, httpsOpen, httpEcho,  httpsClose },
+    { "MQTT 3.1.1 (QoS 0)",    RUN_MQTT,  mqttOpen,  mqttEcho,  mqttClose  },
+    { "CoAP (UDP, CON)",       RUN_COAP,  coapOpen,  coapEcho,  coapClose  },
+};
 
 static void run(const Proto& p) {
     Serial.printf("\n=== %s ===\n", p.name);

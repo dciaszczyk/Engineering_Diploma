@@ -1,0 +1,59 @@
+=== ProtocolBenchmark ===
+
+serwer: 2001:fd8:0:6::1 | 5 rozmiarów x 20 wymian (+2 rozgrzewkowych)
+łącze = wszystkie bajty ramek (Ethernet + IPv6 + TCP/UDP + ACK + TLS); dane = N B w górę + N B w dół, narzut = łącze - dane
+
+=== TCP (surowy echo) ===
+  zestawienie połączenia: 7 ms
+    16 B | RTT min/śr/maks    3.00 /    6.09 /    7.00 ms | łącze    94 B w górę +    90 B w dół =   184 B | dane   32 B =  17.4% | narzut  152 B
+   128 B | RTT min/śr/maks    3.01 /    6.09 /    7.72 ms | łącze   213 B w górę +   202 B w dół =   415 B | dane  256 B =  61.7% | narzut  159 B
+   256 B | RTT min/śr/maks    4.96 /    6.44 /    8.98 ms | łącze   341 B w górę +   330 B w dół =   671 B | dane  512 B =  76.3% | narzut  159 B
+   482 B | RTT min/śr/maks    4.96 /    6.50 /    7.71 ms | łącze   582 B w górę +   556 B w dół =  1138 B | dane  964 B =  84.7% | narzut  174 B
+  1024 B | RTT min/śr/maks    5.25 /    6.59 /    7.73 ms | łącze  1135 B w górę +  1098 B w dół =  2233 B | dane 2048 B =  91.7% | narzut  185 B
+  narzut stały (bez ładunku): 154 B na wymianę (w górę + w dół), zmienny: 0.032 B na bajt danych
+
+=== HTTP/1.1 (keep-alive) ===
+  zestawienie połączenia: 4 ms
+    16 B | RTT min/śr/maks   13.84 /   14.09 /   14.76 ms | łącze   388 B w górę +   243 B w dół =   631 B | dane   32 B =   5.1% | narzut  599 B
+   128 B | RTT min/śr/maks   13.98 /   14.14 /   14.58 ms | łącze   505 B w górę +   356 B w dół =   861 B | dane  256 B =  29.7% | narzut  605 B
+   256 B | RTT min/śr/maks   13.98 /   14.19 /   14.63 ms | łącze   637 B w górę +   484 B w dół =  1121 B | dane  512 B =  45.7% | narzut  609 B
+   482 B | RTT min/śr/maks   13.98 /   14.37 /   15.19 ms | łącze   881 B w górę +   710 B w dół =  1591 B | dane  964 B =  60.6% | narzut  627 B
+  1024 B | RTT min/śr/maks   14.31 /   14.48 /   14.65 ms | łącze  1428 B w górę +  1253 B w dół =  2681 B | dane 2048 B =  76.4% | narzut  633 B
+  narzut stały (bez ładunku): 602 B na wymianę (w górę + w dół), zmienny: 0.034 B na bajt danych
+
+=== HTTPS (TLS) ===
+  zestawienie połączenia: 453 ms
+    16 B | RTT min/śr/maks   14.98 /   15.74 /   25.41 ms | łącze   450 B w górę +   272 B w dół =   722 B | dane   32 B =   4.4% | narzut  690 B
+   128 B | RTT min/śr/maks   14.98 /   15.29 /   15.98 ms | łącze   567 B w górę +   392 B w dół =   959 B | dane  256 B =  26.7% | narzut  703 B
+   256 B | RTT min/śr/maks   15.36 /   15.94 /   16.61 ms | łącze   698 B w górę +   513 B w dół =  1212 B | dane  512 B =  42.3% | narzut  700 B
+   482 B | RTT min/śr/maks   15.36 /   15.99 /   16.61 ms | łącze   936 B w górę +   739 B w dół =  1675 B | dane  964 B =  57.6% | narzut  711 B
+  1024 B | RTT min/śr/maks   15.44 /   16.04 /   16.61 ms | łącze  1486 B w górę +  1282 B w dół =  2768 B | dane 2048 B =  74.0% | narzut  720 B
+  narzut stały (bez ładunku): 695 B na wymianę (w górę + w dół), zmienny: 0.027 B na bajt danych
+
+=== MQTT 3.1.1 (QoS 0) ===
+  zestawienie połączenia: 13 ms
+    16 B | RTT min/śr/maks    6.02 /    6.59 /    7.91 ms | łącze   103 B w górę +   105 B w dół =   208 B | dane   32 B =  15.4% | narzut  176 B
+   128 B | RTT min/śr/maks    6.07 /    6.64 /    7.66 ms | łącze   223 B w górę +   218 B w dół =   441 B | dane  256 B =  58.0% | narzut  185 B
+   256 B | RTT min/śr/maks    8.06 /    8.53 /   12.08 ms | łącze   359 B w górę +   346 B w dół =   705 B | dane  512 B =  72.6% | narzut  193 B
+   482 B | RTT min/śr/maks   11.79 /   12.75 /   14.96 ms | łącze   600 B w górę +   572 B w dół =  1172 B | dane  964 B =  82.3% | narzut  208 B
+  1024 B | RTT min/śr/maks   21.12 /   22.05 /   26.38 ms | łącze  1156 B w górę +  1114 B w dół =  2270 B | dane 2048 B =  90.2% | narzut  222 B
+  narzut stały (bez ładunku): 180 B na wymianę (w górę + w dół), zmienny: 0.045 B na bajt danych
+
+=== CoAP (UDP, CON) ===
+  zestawienie połączenia: 1 ms
+    16 B | RTT min/śr/maks    2.56 /    3.25 /    3.86 ms | łącze    90 B w górę +    85 B w dół =   175 B | dane   32 B =  18.3% | narzut  143 B
+   128 B | RTT min/śr/maks    2.96 /    3.82 /    7.65 ms | łącze   202 B w górę +   197 B w dół =   399 B | dane  256 B =  64.2% | narzut  143 B
+   256 B | RTT min/śr/maks    2.85 /    3.64 /    7.80 ms | łącze   330 B w górę +   325 B w dół =   655 B | dane  512 B =  78.2% | narzut  143 B
+   482 B | RTT min/śr/maks    2.73 /    3.64 /    7.75 ms | łącze   556 B w górę +   551 B w dół =  1107 B | dane  964 B =  87.1% | narzut  143 B
+  1024 B | RTT min/śr/maks    2.67 /    3.43 /    6.52 ms | łącze  1098 B w górę +  1093 B w dół =  2191 B | dane 2048 B =  93.5% | narzut  143 B
+  narzut stały (bez ładunku): 143 B na wymianę (w górę + w dół), zmienny: 0.000 B na bajt danych
+
+=== OnionRouting (wartości wyliczone, nie mierzone; RTT zmierzony osobno) ===
+    16 B | łącze   588 B w górę +   588 B w dół =  1176 B | dane   32 B =   2.7% | narzut 1144 B
+   128 B | łącze   588 B w górę +   588 B w dół =  1176 B | dane  256 B =  21.8% | narzut  920 B
+   256 B | łącze   588 B w górę +   588 B w dół =  1176 B | dane  512 B =  43.5% | narzut  664 B
+   482 B | łącze   588 B w górę +   588 B w dół =  1176 B | dane  964 B =  82.0% | narzut  212 B
+  1024 B | ponad jedną komórkę (maks. 482 B), pominięto
+  narzut stały (bez ładunku): 1176 B na wymianę (w górę + w dół), zmienny: -2.000 B na bajt danych
+
+=== koniec ===
